@@ -288,7 +288,38 @@
 .castItem { display: flex; flex-direction: column; gap: 10px; }
 .castLoop { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--app-paper); border: 1px solid var(--divider); }
 
-/* ---------- 07 the screens ---------- */
+/* ---------- 06 stickers ---------- */
+/* Fourteen stickers straight on the page, four to a row on a phone and
+   seven (two even rows) wider up. Each is stuck on a little crooked and
+   drifts up and down out of step with its neighbours; pointing at one
+   picks it up off the page: straight, bigger, with a shadow under it. */
+.stickers {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2.4vw, 30px) clamp(8px, 1.6vw, 20px);
+}
+.sticker { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.sticker img {
+  display: block; width: 100%; height: auto;
+  transform: rotate(var(--tilt));
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .14));
+  animation: stickerDrift 3.2s ease-in-out var(--lag) infinite alternate;
+  transition: transform 320ms cubic-bezier(.2, .8, .2, 1), filter 320ms ease;
+}
+.sticker:hover img {
+  animation-play-state: paused;
+  transform: rotate(0deg) scale(1.12) translateY(-6px);
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .18));
+}
+.stickerName {
+  font-family: var(--font-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: .625rem; line-height: 1.3; letter-spacing: .06em; color: var(--muted);
+}
+@keyframes stickerDrift { from { translate: 0 -3px; } to { translate: 0 3px; } }
+@media (prefers-reduced-motion: reduce) {
+  .sticker img { animation: none; transition: none; }
+}
+
+/* ---------- 08 the screens ---------- */
 /* A hand of cards. Nine screens fanned on the page itself, standing in a
    line ruled across their feet: --t runs from -1 at the left card to 1 at
    the right, and sets how far along the line a card sits, how far it
@@ -376,7 +407,7 @@
   .hand .handCard, .hand .handCard::before, .hand::after { transition: none; }
 }
 
-/* ---------- 08 promo ---------- */
+/* ---------- 09 promo ---------- */
 
 /* One row of five posters, in the reader's language. The posters are full
    bleed artwork, so each sits upright at its own aspect with only a
@@ -389,7 +420,7 @@
   border-radius: 12px; box-shadow: 0 0 0 1px var(--divider);
 }
 
-/* ---------- 09 shipping ---------- */
+/* ---------- 10 shipping ---------- */
 .shipGrid { display: grid; gap: 32px; }
 .shipGrid > div { display: flex; flex-direction: column; gap: 16px; }
 .shipList { display: flex; flex-direction: column; gap: 12px; }
@@ -411,6 +442,7 @@
 @media (min-width: 700px) {
   .rules { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
   .cast { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stickers { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .shipGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
   .promo { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); overflow: visible; padding-bottom: 0; }
   .promoItem { width: auto; }
@@ -539,7 +571,7 @@
   .cellName { display: none; }
 }
 
-/* ---------- 06 the map ----------
+/* ---------- 07 the map ----------
    The build as a tree, on the same paper and in the same ink as the
    matching model: a pill for every screen, drawn with the icon set's
    pen, and a line for every tap. What is pointed at goes to ink and the

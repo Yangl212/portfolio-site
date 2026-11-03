@@ -79,6 +79,7 @@ const projectSections = {
     ["testing", { en: "Interviews", zh: "访谈" }],
     ["iconset", { en: "Icons", zh: "图标" }],
     ["cast", { en: "Animation", zh: "动画" }],
+    ["stickers", { en: "Stickers", zh: "贴纸" }],
     ["userflow", { en: "User flow", zh: "流程图" }],
     ["screens", { en: "Hi-fi", zh: "高保真" }],
     ["promo", { en: "Promo", zh: "宣传图" }],

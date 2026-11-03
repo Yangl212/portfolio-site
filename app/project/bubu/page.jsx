@@ -101,6 +101,14 @@ const cast = ["jumprope", "duo", "solo", "finish", "cheer"].map((name) => ({
   poster: motion(`${name}.webp`)
 }))
 
+/* The sport stickers, in the order the page lays them out. Files are
+   /public/bubu/stickers/<name>.webp, exported by
+   scripts/bubu-stickers-build.cjs from the same PNGs the app ships; what
+   each one is called is in `copy.stickers.names`, one per file. Each sits
+   a little crooked, and they drift out of step with one another. */
+const stickers = ["run", "bike", "swim", "yoga", "tiaosheng", "hiking", "basketball", "football", "wangqiu", "hiit", "huachuan", "juzhong", "panyan", "quanji"]
+const stickerTilt = [-5, 3, -2, 6, -4, 2, 5]
+
 const copy = {
   en: {
     hero: {
@@ -229,11 +237,16 @@ const copy = {
       lead: "The interface is full of little animated figures, which dress up empty pages and say things more precisely. Every figure is hand-drawn, then animated with Runway.",
       clips: ["Skipping", "Both of you", "Solo", "The finish", "Goal reached"]
     },
+    stickers: {
+      kicker: "06",
+      heading: "Stickers",
+      names: ["Run", "Cycling", "Swim", "Yoga", "Jump rope", "Hiking", "Basketball", "Football", "Tennis", "HIIT", "Rowing", "Weightlifting", "Climbing", "Boxing"]
+    },
     /* The map's tree is a constant in Userflow.jsx; what each screen is
        called and what it is for is here, keyed by the screen's id, so the
        two languages cannot drift from the drawing. */
     userflow: {
-      kicker: "06",
+      kicker: "07",
       heading: "User flow",
       label: "The whole build",
       title: "Most places are within two taps of Home.",
@@ -268,17 +281,17 @@ const copy = {
       }
     },
     screens: {
-      kicker: "07",
+      kicker: "08",
       heading: "High-fidelity",
       names: ["Sign in", "Plan length", "Solo or paired", "Ready", "Home", "Weekly journal", "Today's receipt", "Matched", "Challenge progress"]
     },
     promo: {
-      kicker: "08",
+      kicker: "09",
       heading: "Promotional images",
       names: ["Buddy Up", "Dear Diary", "Snap & Log It", "Level Up", "Yay, Nailed It"]
     },
     shipping: {
-      kicker: "09",
+      kicker: "10",
       heading: "Shipping",
       lead: "Development has wrapped up for now; next come TestFlight, the App Store page and review",
       doneLabel: "Done",
@@ -425,8 +438,13 @@ const copy = {
       lead: "界面内含有很多小人动画，对于空置页面进行了美化和更精准的视觉传达。所有小人均为手绘，再使用runway进行动画生成。",
       clips: ["跳绳", "你们俩", "一个人", "冲线", "达成目标"]
     },
-    userflow: {
+    stickers: {
       kicker: "06",
+      heading: "贴纸",
+      names: ["跑步", "骑车", "游泳", "瑜伽", "跳绳", "徒步", "篮球", "足球", "网球", "HIIT", "划船", "举重", "攀岩", "拳击"]
+    },
+    userflow: {
+      kicker: "07",
       heading: "流程图",
       label: "完整版本",
       title: "从首页出发，大部分地方两步就到",
@@ -461,17 +479,17 @@ const copy = {
       }
     },
     screens: {
-      kicker: "07",
+      kicker: "08",
       heading: "高保真",
       names: ["登录", "挑战时长", "单人还是双人", "准备好了", "首页", "手账本", "今日小票", "组队成功", "挑战进度"]
     },
     promo: {
-      kicker: "08",
+      kicker: "09",
       heading: "宣传图",
       names: ["与搭子一起刷脂", "写手帐收藏旅程", "用拍照写下日常", "凭徽章追逐向前", "恭喜完成使命"]
     },
     shipping: {
-      kicker: "09",
+      kicker: "10",
       heading: "上架",
       lead: "当前开发告一段落，下一步是 TestFlight、准备 App Store 页面并送审",
       doneLabel: "已完成",
@@ -733,6 +751,25 @@ export default function BubuPage({ track = "product", locale = "en" }) {
                     poster={clip.poster}
                     alt={t.cast.clips[index]}
                   />
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="stickers" className={styles.caseSection}>
+            <div className={styles.sectionHeader}>
+              <p className={styles.kicker}>{t.stickers.kicker}</p>
+              <h2>{t.stickers.heading}</h2>
+            </div>
+            <ul className={styles.stickers}>
+              {stickers.map((name, index) => (
+                <li
+                  className={styles.sticker}
+                  key={name}
+                  style={{ "--tilt": `${stickerTilt[index % stickerTilt.length]}deg`, "--lag": `${-((index * 0.73) % 3.2).toFixed(2)}s` }}
+                >
+                  <img src={`/bubu/stickers/${name}.webp`} alt={t.stickers.names[index]} width="300" height="300" loading="lazy" />
+                  <span className={styles.stickerName}>{t.stickers.names[index]}</span>
                 </li>
               ))}
             </ul>
