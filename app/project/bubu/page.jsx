@@ -53,7 +53,8 @@ const motion = (name) => `/bubu/motion/${name}`
 const recordings = {
   mode: ["en", "zh"],
   journal: ["en", "zh"],
-  race: ["en", "zh"]
+  race: ["en", "zh"],
+  recipe: ["en", "zh"]
 }
 const recording = (name, locale) => {
   const langs = recordings[name]
@@ -173,6 +174,12 @@ const copy = {
           title: "Breaking a big goal into smaller ones",
           body: "Long-term goals matter, but splitting them into smaller, easier goals and giving timely positive feedback does more to keep users coming back. As people use the app, they earn new badges based on their own progress.",
           demo: "Checking the medals and rules, then returning to the shared track"
+        },
+        {
+          label: "04",
+          title: "Asking for a recipe",
+          body: "See something your buddy ate that you want to try? Tap that meal on their receipt to send Yum, Nice or Go!, or ask for the recipe. Your buddy gets the request under the bell and writes back.",
+          demo: "Sending a buddy's meal a Yum, asking for its recipe, then reading a recipe they sent back"
         }
       ]
     },
@@ -233,20 +240,20 @@ const copy = {
     },
     cast: {
       kicker: "05",
-      heading: "Animation design",
+      heading: "Visual design",
+      subheading: "Animation",
       lead: "The interface is full of little animated figures, which dress up empty pages and say things more precisely. Every figure is hand-drawn, then animated with Runway.",
       clips: ["Skipping", "Both of you", "Solo", "The finish", "Goal reached"]
     },
     stickers: {
-      kicker: "06",
-      heading: "Stickers",
+      subheading: "Stickers",
       names: ["Run", "Cycling", "Swim", "Yoga", "Jump rope", "Hiking", "Basketball", "Football", "Tennis", "HIIT", "Rowing", "Weightlifting", "Climbing", "Boxing"]
     },
     /* The map's tree is a constant in Userflow.jsx; what each screen is
        called and what it is for is here, keyed by the screen's id, so the
        two languages cannot drift from the drawing. */
     userflow: {
-      kicker: "07",
+      kicker: "06",
       heading: "User flow",
       label: "The whole build",
       title: "Most places are within two taps of Home.",
@@ -281,17 +288,17 @@ const copy = {
       }
     },
     screens: {
-      kicker: "08",
+      kicker: "07",
       heading: "High-fidelity",
       names: ["Sign in", "Plan length", "Solo or paired", "Ready", "Home", "Weekly journal", "Today's receipt", "Matched", "Challenge progress"]
     },
     promo: {
-      kicker: "09",
+      kicker: "08",
       heading: "Promotional images",
       names: ["Buddy Up", "Dear Diary", "Snap & Log It", "Level Up", "Yay, Nailed It"]
     },
     shipping: {
-      kicker: "10",
+      kicker: "09",
       heading: "Shipping",
       lead: "Development has wrapped up for now; next come TestFlight, the App Store page and review",
       doneLabel: "Done",
@@ -374,6 +381,12 @@ const copy = {
           title: "将大目标切分成更容易完成的小目标",
           body: "长期目标固然重要，但将目标切分成更容易完成的小目标并及时给予用户正反馈更利于用户留存。用户使用时将根据自己的减脂情况获得新的徽章。",
           demo: "看完勋章和规则，再回到两个人的跑道"
+        },
+        {
+          label: "04",
+          title: "求食谱",
+          body: "看到搭子吃的很想试试？在 TA 的小票上点那顿饭，可以送一个「馋了 / 好棒 / 加油」，也可以直接求食谱。TA 会在铃铛里收到请求并写下做法。",
+          demo: "给搭子的一顿饭送「馋了」、求食谱，再看 TA 回复的做法"
         }
       ]
     },
@@ -434,17 +447,17 @@ const copy = {
     },
     cast: {
       kicker: "05",
-      heading: "动画设计",
+      heading: "视觉设计",
+      subheading: "动画",
       lead: "界面内含有很多小人动画，对于空置页面进行了美化和更精准的视觉传达。所有小人均为手绘，再使用runway进行动画生成。",
       clips: ["跳绳", "你们俩", "一个人", "冲线", "达成目标"]
     },
     stickers: {
-      kicker: "06",
-      heading: "贴纸",
+      subheading: "贴纸",
       names: ["跑步", "骑车", "游泳", "瑜伽", "跳绳", "徒步", "篮球", "足球", "网球", "HIIT", "划船", "举重", "攀岩", "拳击"]
     },
     userflow: {
-      kicker: "07",
+      kicker: "06",
       heading: "流程图",
       label: "完整版本",
       title: "从首页出发，大部分地方两步就到",
@@ -479,17 +492,17 @@ const copy = {
       }
     },
     screens: {
-      kicker: "08",
+      kicker: "07",
       heading: "高保真",
       names: ["登录", "挑战时长", "单人还是双人", "准备好了", "首页", "手账本", "今日小票", "组队成功", "挑战进度"]
     },
     promo: {
-      kicker: "09",
+      kicker: "08",
       heading: "宣传图",
       names: ["与搭子一起刷脂", "写手帐收藏旅程", "用拍照写下日常", "凭徽章追逐向前", "恭喜完成使命"]
     },
     shipping: {
-      kicker: "10",
+      kicker: "09",
       heading: "上架",
       lead: "当前开发告一段落，下一步是 TestFlight、准备 App Store 页面并送审",
       doneLabel: "已完成",
@@ -581,7 +594,7 @@ function Glyph({ icon, size }) {
 
 export default function BubuPage({ track = "product", locale = "en" }) {
   const t = copy[locale] || copy.en
-  const [start, week, race] = t.how.beats
+  const [start, week, race, recipe] = t.how.beats
 
   return (
     <main className={styles.page}>
@@ -656,7 +669,7 @@ export default function BubuPage({ track = "product", locale = "en" }) {
               <h2>{t.how.heading}</h2>
             </div>
 
-            {[["mode", start], ["journal", week], ["race", race]].map(([name, beat]) => (
+            {[["mode", start], ["journal", week], ["race", race], ["recipe", recipe]].map(([name, beat]) => (
               <article className={styles.beat} key={name}>
                 <div className={styles.beatCopy}>
                   <p className={styles.microLabel}>{beat.label}</p>
@@ -735,10 +748,15 @@ export default function BubuPage({ track = "product", locale = "en" }) {
 
           </section>
 
+          {/* Visual design: the animated figures, then the stickers, each
+              under its own subheading. */}
           <section id="cast" className={styles.caseSection}>
             <div className={styles.sectionHeader}>
               <p className={styles.kicker}>{t.cast.kicker}</p>
               <h2>{t.cast.heading}</h2>
+            </div>
+            <div className={styles.sectionHeader}>
+              <h3 className={styles.sectionSubheading}>{t.cast.subheading}</h3>
               <p className={styles.sectionLead}>{t.cast.lead}</p>
             </div>
             <ul className={styles.cast}>
@@ -754,13 +772,7 @@ export default function BubuPage({ track = "product", locale = "en" }) {
                 </li>
               ))}
             </ul>
-          </section>
-
-          <section id="stickers" className={styles.caseSection}>
-            <div className={styles.sectionHeader}>
-              <p className={styles.kicker}>{t.stickers.kicker}</p>
-              <h2>{t.stickers.heading}</h2>
-            </div>
+            <h3 id="stickers" className={`${styles.sectionSubheading} ${styles.partHeading}`}>{t.stickers.subheading}</h3>
             <ul className={styles.stickers}>
               {stickers.map((name, index) => (
                 <li

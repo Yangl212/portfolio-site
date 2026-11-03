@@ -283,12 +283,15 @@
 
 /* ---------- two columns and a dashed list, as shipping uses them ---------- */
 
-/* ---------- 05 the cast ---------- */
+/* ---------- 05 visual design: the cast, then the stickers ---------- */
+/* The second part's subheading sits a little further from the cast above
+   than the section's gap, so the two parts read as two. */
+.page .partHeading { margin: 16px 0 0; scroll-margin-top: 32px; }
 .cast { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
 .castItem { display: flex; flex-direction: column; gap: 10px; }
 .castLoop { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--app-paper); border: 1px solid var(--divider); }
 
-/* ---------- 06 stickers ---------- */
+/* ---------- 05 visual design: stickers ---------- */
 /* Fourteen stickers straight on the page, four to a row on a phone and
    seven (two even rows) wider up. Each is stuck on a little crooked and
    drifts up and down out of step with its neighbours; pointing at one
@@ -319,7 +322,7 @@
   .sticker img { animation: none; transition: none; }
 }
 
-/* ---------- 08 the screens ---------- */
+/* ---------- 07 the screens ---------- */
 /* A hand of cards. Nine screens fanned on the page itself, standing in a
    line ruled across their feet: --t runs from -1 at the left card to 1 at
    the right, and sets how far along the line a card sits, how far it
@@ -407,7 +410,7 @@
   .hand .handCard, .hand .handCard::before, .hand::after { transition: none; }
 }
 
-/* ---------- 09 promo ---------- */
+/* ---------- 08 promo ---------- */
 
 /* One row of five posters, in the reader's language. The posters are full
    bleed artwork, so each sits upright at its own aspect with only a
@@ -420,7 +423,7 @@
   border-radius: 12px; box-shadow: 0 0 0 1px var(--divider);
 }
 
-/* ---------- 10 shipping ---------- */
+/* ---------- 09 shipping ---------- */
 .shipGrid { display: grid; gap: 32px; }
 .shipGrid > div { display: flex; flex-direction: column; gap: 16px; }
 .shipList { display: flex; flex-direction: column; gap: 12px; }
@@ -571,7 +574,7 @@
   .cellName { display: none; }
 }
 
-/* ---------- 07 the map ----------
+/* ---------- 06 the map ----------
    The build as a tree, on the same paper and in the same ink as the
    matching model: a pill for every screen, drawn with the icon set's
    pen, and a line for every tap. What is pointed at goes to ink and the
