@@ -61,12 +61,20 @@ const stacks = {
       zh: { when: "2025 年 · 6 月–10 月", role: "UI/UX 设计实习生", summary: "重新设计了一家公司的内部首页与金融仪表盘，并在实习期间上线", facets: ["网页应用", "B2B 内部工具", "金融科技"] }
     },
     tint: "blue",
+    /* The shipped screen on a laptop, and three pieces lifted off it: the
+       task-grouped sidebar standing at the left (the nav is the work), the
+       Cash movement panel over the lid, and the one total the morning
+       starts with, Net cash flow, set down at the right. All four are
+       rendered from the code-native dashboard with alpha by
+       scripts/home-riso-vortexnet-build.mjs - the flat crops they replace
+       went pale once shrunk, and the sheet showed through nothing. */
     layers: [
-      { kind: "shot", src: "vortexnet-screen", x: 8, y: 16, w: 84, r: 0, dx: 0, dy: 4, dr: -2, ds: 1.04, depth: 0.4, z: 1 },
-      { kind: "shot", src: "vortexnet-nav", x: -3, y: 38, w: 34, r: -8, dx: -28, dy: 18, dr: -14, depth: 1, z: 3 },
-      { kind: "shot", src: "vortexnet-metrics", x: 48, y: 0, w: 50, r: 5, dx: 26, dy: -26, dr: 11, depth: 0.9, z: 3 },
-      { kind: "shot", src: "vortexnet-priorities", x: 42, y: 70, w: 58, r: 3, dx: 24, dy: 24, dr: 8, depth: 0.7, z: 2 },
-      { kind: "chip", text: { en: "Daily lookup 20–30 s → ~8 s", zh: "日常查找 20–30 秒 → 约 8 秒" }, x: 3, y: 4, r: -4, dx: -16, dy: -14, dr: -8, depth: 0.5, z: 4 }
+      { kind: "cut", src: "vortexnet-laptop", x: 6, y: 22, w: 88, r: 0, dx: 0, dy: 6, dr: 1, ds: 1.04, depth: 0.5, z: 2 },
+      { kind: "cut", src: "vortexnet-nav", x: -1, y: 27, w: 23, r: -8, dx: -26, dy: 10, dr: -14, depth: 1, z: 3 },
+      { kind: "cut", src: "vortexnet-chart", x: 53, y: 1, w: 46, r: 5, dx: 24, dy: -20, dr: 11, depth: 0.9, z: 3 },
+      { kind: "cut", src: "vortexnet-kpi", x: 63, y: 67, w: 35, r: 4, dx: 24, dy: 20, dr: 9, depth: 0.7, z: 3 },
+      { kind: "chip", text: { en: "Daily lookup 20–30 s → ~8 s", zh: "日常查找 20–30 秒 → 约 8 秒" }, x: 2, y: 4, r: -4, dx: -14, dy: -12, dr: -8, depth: 0.5, z: 4 },
+      { kind: "chip", text: { en: "14 flat entries → 3 task groups", zh: "14 项平铺菜单 → 3 个任务组" }, x: 22, y: 58, r: 3, dx: 10, dy: 10, dr: 7, depth: 0.5, z: 4 }
     ]
   },
   lastmessage: {

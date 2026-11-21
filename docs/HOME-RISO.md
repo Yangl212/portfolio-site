@@ -15,14 +15,14 @@
 
 - 素材全部来自站内已有文件，由 `scripts/home-riso-stage-build.cjs` 生成到 `public/home-riso/`：
   - BOA：三张视频海报里的手机（`boa/media/*-poster.webp`，脚本把浅灰底从边缘泛洪抠成透明再裁边）+ 原有透明手机 `boa/home-screen.png`。
-  - VortexNet：交付版全屏 `shipped-screen` + 侧栏、指标、优先级三块裁片。
+  - VortexNet（2026-11-02 改）：不再用平铺截图裁片。`scripts/home-riso-vortexnet-build.mjs` 直接从代码版交付仪表盘（`vortexnet-source/capture-tool/shipped-dashboard.cjs`）在透明页面上渲染四件透明底物件：一台 CSS 画的扁平笔记本（屏幕里是交付版）、任务分组侧栏卡（去掉 Admin）、净现金流指标卡、现金曲线卡。改了仪表盘源码后重跑这个脚本。
   - Last Message：透明笔记本 `lastmessage/cover.png` + chat / routes / boundary 三张场景海报。
 - 贴纸上的数字都是案例页里的：2 of 6 → 5 of 6、41 s → 24 s、20–30 s → ~8 s、Hidden route: 2 of 8。Role 取自各案例页的 Role 行（Last Message 页没有 Role 行，用简历里的"end-to-end UX/UI design"写成 "UX/UI design, end to end"）。
 - 动效：滚进视口时各层从下方依次落位（`Reveal` 给卡片打 `data-reveal="in"`，层用 CSS animation 错开 80ms）；悬停时底纸倾斜 3°、各层向外散开并各自旋转、主体略放大，弹簧缓动；指针在舞台上移动时各层按深度跟着倾斜。触屏没有悬停，舞台常驻在 35% 的散开状态。
 - 每层的位置、大小、旋转和悬停位移都在 `FeaturedStacks.jsx` 顶部的 `stacks` 表里（百分比坐标），要微调直接改数字。
 - 重新导出素材后跑 `node scripts/home-riso-stage-build.cjs`。
 
-可以补的素材（可选）：BOA 三个界面如果有更高清的透明手机 mockup（PNG），VortexNet 如果有带透明底的笔记本 mockup，Last Message 如果有平板/手机框的透明截图，替换后会更精致；现在用的是海报抠图和平面截图。
+可以补的素材（可选）：BOA 三个界面如果有更高清的透明手机 mockup（PNG），VortexNet 如果有实拍的透明底笔记本 mockup（现在是 CSS 画的扁平笔记本），Last Message 如果有平板/手机框的透明截图，替换后会更精致。
 
 ## 文字精简与对齐（2026-09-20）
 

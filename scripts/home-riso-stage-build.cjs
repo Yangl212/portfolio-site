@@ -9,6 +9,9 @@
 // - Alpha PNGs (BOA home screen, Last Message laptop) are resized to WebP
 //   with alpha, which is a fraction of the size.
 // - The rest are resized copies.
+//
+// VortexNet's layers are not crops: they are rendered from the code-native
+// dashboard by scripts/home-riso-vortexnet-build.mjs.
 const fs = require("node:fs")
 const path = require("node:path")
 const sharp = require("sharp")
@@ -80,13 +83,6 @@ async function report(file) {
   }
   await resized(src("boa/home-screen.png"), dst("boa-home.webp"), 640)
   made.push([dst("boa-home.webp")])
-
-  /* VortexNet: the shipped screen and three crops of it. */
-  await resized(src("vortexnet/media/shipped-screen.webp"), dst("vortexnet-screen.webp"), 1200)
-  await resized(src("vortexnet/media/nav-after.webp"), dst("vortexnet-nav.webp"), 720)
-  await resized(src("vortexnet/media/metrics-after.webp"), dst("vortexnet-metrics.webp"), 720)
-  await resized(src("vortexnet/media/priorities.webp"), dst("vortexnet-priorities.webp"), 1000)
-  for (const n of ["screen", "nav", "metrics", "priorities"]) made.push([dst(`vortexnet-${n}.webp`)])
 
   /* Last Message: the laptop with alpha, and three scene posters. */
   await resized(src("lastmessage/cover.png"), dst("lastmessage-laptop.webp"), 1100)
