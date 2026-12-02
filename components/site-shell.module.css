@@ -565,7 +565,6 @@
     max-height: calc(100dvh - 52px);
     overflow-y: auto;
     padding: 6px 16px 12px;
-    box-shadow: none;
     clip-path: inset(0 0 100%);
     transform: translateY(-6px);
     opacity: 0;
@@ -579,7 +578,8 @@
   }
 
   .nav[data-mobile-list="true"][data-open="true"] {
-    clip-path: inset(0);
+    /* Leave room for the shadow below the open panel. */
+    clip-path: inset(0 0 -32px);
     transform: translateY(0);
     opacity: 1;
     visibility: visible;
