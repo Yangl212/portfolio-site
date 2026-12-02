@@ -35,8 +35,8 @@ export function RevealHeader({ track, locale = "en" }) {
   }, [])
 
   return (
-    <div className={styles.headerDock} data-visible={visible}>
-      <SiteHeader active={trackHome(track, locale)} track={track} locale={locale} mobileList />
+    <div className={styles.headerDock} data-visible={visible} inert={!visible}>
+      <SiteHeader active={trackHome(track, locale)} track={track} locale={locale} mobileList menuAvailable={visible} />
     </div>
   )
 }
