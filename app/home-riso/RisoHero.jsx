@@ -498,7 +498,8 @@ export function RisoHero({ track = "product", locale = "en" }) {
               start of the next print and written back somewhere else. */}
           <span className={styles.clickHint} data-on={hint.on} data-spot={hint.spot} aria-hidden="true">
             <svg className={styles.hintArrow} viewBox="0 0 48 40" fill="none">
-              <path d="M45 32C33 35 17 29 9 11M9 11l12 3M9 11l3 13" />
+              <path className={styles.hintArrowWide} d="M45 32C33 35 17 29 9 11M9 11l12 3M9 11l3 13" />
+              <path className={styles.hintArrowCompact} d="M42 34C31 34 24 24 24 7M24 7l-8 9M24 7l8 9" />
             </svg>
             <span className={styles.hintWord}>click!</span>
           </span>
