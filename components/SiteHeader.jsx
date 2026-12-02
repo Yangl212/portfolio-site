@@ -78,8 +78,8 @@ export function SiteHeader({
      so it survives a reload and is a link search engines can follow
      both ways. */
   const localeOptions = [
-    { code: "en", label: "EN", fullLabel: "English", switchTo: dictionary.en.localeToggle.switchTo },
-    { code: "zh", label: "中", fullLabel: "中文", switchTo: dictionary.zh.localeToggle.switchTo }
+    { code: "en", label: "EN", switchTo: dictionary.en.localeToggle.switchTo },
+    { code: "zh", label: "中", switchTo: dictionary.zh.localeToggle.switchTo }
   ]
 
   const languageLabel = locale === "zh" ? "语言" : "Language"
@@ -104,7 +104,6 @@ export function SiteHeader({
       aria-label={languageLabel}
     >
       {localeOptions.map((option) => {
-        const label = mobile ? option.fullLabel : option.label
         return option.code === locale ? (
           <span
             key={option.code}
@@ -113,7 +112,7 @@ export function SiteHeader({
             aria-current="true"
             lang={option.code}
           >
-            {label}
+            {option.label}
           </span>
         ) : (
           <Link
@@ -122,11 +121,11 @@ export function SiteHeader({
             href={withLocale(pathname, option.code)}
             onClick={closeMenu}
             prefetch={false}
-            aria-label={mobile ? undefined : option.switchTo}
+            aria-label={option.switchTo}
             lang={option.code}
             hrefLang={option.code}
           >
-            {label}
+            {option.label}
           </Link>
         )
       })}
