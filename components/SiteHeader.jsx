@@ -27,7 +27,7 @@ export function resumeUrlFor(track) {
   return resumeByTrack[track] || resumeByTrack.uiux
 }
 
-export function SiteHeader({ active = "/", track = "product", locale = "en" }) {
+export function SiteHeader({ active = "/", track = "product", locale = "en", mobileList = false }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const pathname = usePathname()
   const copy = t(locale)
@@ -68,9 +68,19 @@ export function SiteHeader({ active = "/", track = "product", locale = "en" }) {
      so it survives a reload and is a link search engines can follow
      both ways. */
   const localeOptions = [
-    { code: "en", label: "EN", switchTo: dictionary.en.localeToggle.switchTo },
-    { code: "zh", label: "中", switchTo: dictionary.zh.localeToggle.switchTo }
+    { code: "en", label: "EN", fullLabel: "English", switchTo: dictionary.en.localeToggle.switchTo },
+    { code: "zh", label: "中", fullLabel: "中文", switchTo: dictionary.zh.localeToggle.switchTo }
   ]
+
+  const languageLabel = locale === "zh" ? "语言" : "Language"
+  const localeLabel = (option) => (
+    <>
+      <span className={mobileList ? styles.localeShortLabel : undefined}>
+        {option.label}
+      </span>
+      {mobileList && <span className={styles.localeFullLabel}>{option.fullLabel}</span>}
+    </>
+  )
 
   const closeMenu = () => {
     setIsMenuOpen(false)
@@ -98,6 +108,7 @@ export function SiteHeader({ active = "/", track = "product", locale = "en" }) {
           id="site-navigation"
           className={styles.nav}
           data-open={isMenuOpen}
+          data-mobile-list={mobileList || undefined}
           aria-label="Primary"
         >
           {/* prefetch is off on the routes this header points at: Next.js
@@ -117,6 +128,7 @@ export function SiteHeader({ active = "/", track = "product", locale = "en" }) {
               prefetch={false}
             >
               {item.label}
+              {mobileList && <span className={styles.mobileArrow} aria-hidden="true">&#8594;</span>}
             </Link>
           ))}
           <Link
@@ -128,12 +140,20 @@ export function SiteHeader({ active = "/", track = "product", locale = "en" }) {
           >
             {copy.nav.resume} <span aria-hidden="true">&#8594;</span>
           </Link>
-          <div className={styles.localeSwitch} role="group" aria-label="Language">
+          {mobileList && <span className={styles.mobileLanguageLabel} aria-hidden="true">{languageLabel}</span>}
+          <div className={styles.localeSwitch} role="group" aria-label={mobileList ? languageLabel : "Language"}>
             {localeOptions.map((option) => {
               const isCurrent = option.code === locale
               return isCurrent ? (
-                <span key={option.code} className={styles.localeOption} data-active="true" aria-current="true">
-                  {option.label}
+                <span
+                  key={option.code}
+                  className={styles.localeOption}
+                  data-active="true"
+                  aria-current="true"
+                  aria-label={mobileList ? option.fullLabel : undefined}
+                  lang={option.code}
+                >
+                  {localeLabel(option)}
                 </span>
               ) : (
                 <Link
@@ -142,9 +162,11 @@ export function SiteHeader({ active = "/", track = "product", locale = "en" }) {
                   href={withLocale(pathname, option.code)}
                   onClick={closeMenu}
                   prefetch={false}
-                  aria-label={option.switchTo}
+                  aria-label={mobileList ? option.fullLabel : option.switchTo}
+                  lang={option.code}
+                  hrefLang={option.code}
                 >
-                  {option.label}
+                  {localeLabel(option)}
                 </Link>
               )
             })}
