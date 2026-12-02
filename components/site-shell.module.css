@@ -555,11 +555,9 @@
     max-height: calc(100dvh - 52px);
     overflow-y: auto;
     padding: 6px 16px 12px;
-    background:
-      linear-gradient(#ff48b0, #ff48b0) 16px calc(100% - 4px) / calc(100% - 36px) 1px no-repeat,
-      linear-gradient(#3fb0e6, #3fb0e6) 20px calc(100% - 3px) / calc(100% - 36px) 1px no-repeat,
-      var(--panel-bg);
-    clip-path: inset(0 -12px 100%);
+    background: transparent;
+    box-shadow: none;
+    clip-path: inset(0 0 100%);
     transform: translateY(-6px);
     opacity: 0;
     visibility: hidden;
@@ -572,7 +570,7 @@
   }
 
   .nav[data-mobile-list="true"][data-open="true"] {
-    clip-path: inset(0 -12px -26px);
+    clip-path: inset(0);
     transform: translateY(0);
     opacity: 1;
     visibility: visible;
@@ -590,15 +588,22 @@
   }
 
   .nav[data-mobile-list="true"] .link + .link {
-    border-top: 1px solid var(--border);
-  }
-
-  .nav[data-mobile-list="true"] .link[data-active="true"]:not(:hover):not(:focus-visible) {
-    background: rgba(63, 176, 230, 0.09);
+    border-top: 1px solid rgba(34, 34, 34, 0.12);
   }
 
   .mobileArrow {
     display: inline;
+  }
+}
+
+@media (max-width: 809px) and (hover: none) {
+  .nav[data-mobile-list="true"] .link:hover:not(:focus-visible) {
+    background: transparent;
+    color: var(--text);
+  }
+
+  .nav[data-mobile-list="true"] .link + .link:hover:not(:focus-visible) {
+    border-top-color: rgba(34, 34, 34, 0.12);
   }
 }
 
