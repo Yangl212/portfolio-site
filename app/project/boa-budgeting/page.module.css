@@ -11,13 +11,13 @@
 .page :is(h1, h2, h3, p, dl, dd, figure) { margin: 0; }
 .page :is(a, button, summary):focus-visible { outline: 2px solid #174fa4; outline-offset: 5px; }
 .page :is(p, dd) { font-size: 1rem; line-height: 1.65; }
-.page h2 { max-width: 29ch; font-size: clamp(1.8rem, 1.3rem + 2vw, 2.65rem); font-weight: 500; line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; }
-.page h3 { font-size: 1.25rem; font-weight: 500; line-height: 1.3; letter-spacing: -.02em; }
+.sectionHeader h2 { max-width: 29ch; font: var(--type-section-title); letter-spacing: -.035em; text-wrap: balance; }
+.page h3 { font: var(--type-subsection-title); letter-spacing: -.02em; }
 .hero { display: grid; grid-template-areas: "eyebrow" "title" "lead" "meta" "visual" "facts" "actions"; gap: 26px; align-items: start; }
 .heroCopy { display: contents; }
 .eyebrow { grid-area: eyebrow; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: .8125rem; color: var(--muted); }
 .pill { padding: 7px 12px; border-radius: 999px; color: var(--inverse); background: var(--text); font-size: .75rem; font-weight: 500; }
-.hero h1 { grid-area: title; font-size: clamp(2.6rem, 1.7rem + 3.15vw, 4.5rem); font-weight: 500; line-height: 1.04; letter-spacing: -.045em; }
+.hero h1 { grid-area: title; font: var(--type-page-title); letter-spacing: -.045em; }
 .hero .heroLead { grid-area: lead; max-width: 40ch; font-size: clamp(1.1rem, 1rem + .45vw, 1.3rem); line-height: 1.55; }
 .meta { grid-area: meta; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .meta dt, .heroFacts dt, .reasoning dt { font-size: .75rem; font-weight: 500; line-height: 1.4; letter-spacing: .065em; text-transform: uppercase; color: var(--muted); }
@@ -42,14 +42,14 @@
 .caseSection + .caseSection { padding-top: 48px; border-top: 1px solid var(--divider); }
 .sectionHeader { display: flex; flex-direction: column; gap: 18px; max-width: 770px; }
 .sectionLead { max-width: 64ch; color: var(--muted); }
-.sectionSubheading { font-size: clamp(1.25rem, 1.05rem + .6vw, 1.6rem); font-weight: 500; line-height: 1.3; }
-.page .kicker, .page .microLabel { font-size: .75rem; font-weight: 500; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; }
+.sectionSubheading { text-wrap: balance; }
+.page .kicker, .page .microLabel { font: var(--type-section-label); letter-spacing: .08em; text-transform: uppercase; }
 .microLabel { color: var(--muted); }
 .page .sourceNote { max-width: 88ch; font-size: .8125rem; line-height: 1.65; color: var(--muted); }
 .highlightList { display: flex; flex-direction: column; }
 .highlightCard { display: grid; gap: 30px; align-items: center; padding: 36px 0; border-top: 1px solid var(--divider); }
 .highlightCopy { display: flex; flex-direction: column; gap: 14px; max-width: 60ch; }
-.highlightCopy h3 { font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.2; max-width: 25ch; letter-spacing: -.03em; }
+.highlightCopy h3 { max-width: 25ch; }
 .reasoning { display: grid; gap: 20px; }
 .reasoning > div { padding-left: 18px; border-left: 2px solid var(--divider); }
 .reasoning dd { margin-top: 8px; font-size: .9375rem; color: var(--muted); }
@@ -131,7 +131,7 @@
 .disclosureBody { display: flex; flex-direction: column; gap: 32px; padding-top: 28px; min-width: 0; }
 .flowComparisons { display: flex; flex-direction: column; gap: 32px; padding-top: 32px; border-top: 1px solid var(--divider); scroll-margin-top: 32px; }
 .flowList { display: flex; flex-direction: column; gap: 40px; }
-.flowCase h4 { margin: 0; font-size: 1.25rem; font-weight: 500; line-height: 1.3; letter-spacing: -.02em; }
+.flowCase h4 { margin: 0; font: var(--type-detail-title); letter-spacing: -.01em; }
 .flowIntro { display: flex; flex-direction: column; gap: 14px; max-width: 68ch; }
 .flowIntro p:not(.microLabel) { color: var(--muted); }
 .lowFiScreens img { width: 100%; height: auto; }
@@ -171,7 +171,6 @@
 }
 @media (max-width: 599px) {
   .content { padding: 24px 20px 64px; gap: 48px; }
-  .hero h1 { font-size: clamp(2.25rem, 9.5vw, 3.3rem); }
   .heroFacts > div { grid-template-columns: 1fr; gap: 6px; }
   .heroVisual { width: min(100%, 310px); }
   .meta { gap: 12px; }

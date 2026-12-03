@@ -127,11 +127,8 @@
 
 .kicker {
   margin: 0;
-  font-family: var(--font-satoshi);
-  font-weight: 500;
-  font-size: 22px;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
+  font: var(--type-section-label);
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -139,11 +136,8 @@
 .heading {
   margin: 0;
   max-width: 100%;
-  font-family: var(--font-satoshi);
-  font-weight: 400;
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
+  font: var(--type-section-title);
+  letter-spacing: -.035em;
   color: var(--text);
 }
 
@@ -315,10 +309,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     column-gap: 64px;
     row-gap: 28px;
-  }
-
-  .heading {
-    font-size: clamp(3rem, 4.8vw, 4.25rem);
   }
 
   .body {

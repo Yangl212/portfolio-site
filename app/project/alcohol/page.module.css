@@ -6,8 +6,6 @@
   --page-bg: #ffffff;
   --panel-bg: #ffffff;
   --divider: rgba(34, 34, 34, 0.14);
-  --fs-h2: clamp(1.75rem, 1.35rem + 1.7vw, 2.5rem);
-  --fs-h3: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
   --fs-lead: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
   --fs-body: 0.9375rem;
   --measure: 64ch;
@@ -88,17 +86,15 @@
 }
 
 .kicker {
+  font: var(--type-section-label);
   color: var(--text);
 }
 
 .sectionTitle {
   max-width: 30ch;
   margin: 0;
-  font-family: var(--font-satoshi);
-  font-size: var(--fs-h2);
-  font-weight: 500;
-  line-height: 1.16;
-  letter-spacing: -0.02em;
+  font: var(--type-section-title);
+  letter-spacing: -.035em;
   color: var(--text);
 }
 
@@ -126,11 +122,8 @@
 .directionGrid h3,
 .highlightCopy h3 {
   margin: 0;
-  font-family: var(--font-satoshi);
-  font-size: var(--fs-h3);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font: var(--type-subsection-title);
+  letter-spacing: -.02em;
   color: var(--text);
 }
 

@@ -228,7 +228,7 @@ export default function TotnurtureProjectPage() {
           <div className={styles.bodyContent}>
             {sections.map((section, index) => (
               <section key={index} className={styles.section}>
-                <h3 className={styles.kicker}>{section.kicker}</h3>
+                <p className={styles.kicker}>{section.kicker}</p>
                 {section.items.map((item, itemIndex) => (
                   <SectionItem key={itemIndex} item={item} />
                 ))}

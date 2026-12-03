@@ -2,10 +2,7 @@ import { t } from "../lib/dictionary"
 
 import styles from "./site-shell.module.css"
 
-/* `compact` is for the case-study pages, whose type scale keeps the closing
-   line at heading size. The default footer is built around the home page's
-   full-width statement and leaves a tall empty block under a smaller title.
-
+/* Interior pages default to the same compact closing line.
    The line itself prints the way every other closing statement on the site
    does - two ink plates, a pixel or two out of register, screened together
    on the black stock rather than set as one flat colour - so a case study
@@ -13,7 +10,7 @@ import styles from "./site-shell.module.css"
    scale. Unlike those two, it holds still: a footer a reader hits at the
    bottom of ten different pages does not need to re-print itself every
    time, only to look like it was printed once. */
-export function SiteFooter({ className = "", compact = false, locale = "en" }) {
+export function SiteFooter({ className = "", compact = true, locale = "en" }) {
   const mergedClassName = [styles.footer, compact ? styles.footerCompact : "", className].filter(Boolean).join(" ")
   const line = t(locale).footer.line
 
