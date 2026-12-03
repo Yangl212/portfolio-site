@@ -171,6 +171,10 @@
   .screensGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+@media (max-width: 809px) {
+  .meta dd { font: var(--type-project-meta-mobile); text-wrap: balance; }
+}
+
 @media (max-width: 599px) {
   .content { padding: 24px 20px 64px; gap: 48px; }
   .heroCopy { gap: 24px; }

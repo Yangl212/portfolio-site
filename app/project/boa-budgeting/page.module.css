@@ -169,6 +169,10 @@
   .highlightCardCompare { grid-template-columns: minmax(0, 1fr) minmax(400px, 600px); }
   .prototypeLayout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; }
 }
+@media (max-width: 809px) {
+  .meta dd { font: var(--type-project-meta-mobile); text-wrap: balance; }
+}
+
 @media (max-width: 599px) {
   .content { padding: 24px 20px 64px; gap: 48px; }
   .heroFacts > div { grid-template-columns: 1fr; gap: 6px; }

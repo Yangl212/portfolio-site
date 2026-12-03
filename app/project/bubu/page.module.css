@@ -477,6 +477,10 @@
   .heroVisual { width: min(100%, 380px); justify-self: center; align-self: center; }
 }
 
+@media (max-width: 809px) {
+  .heroFacts dd { font: var(--type-project-meta-mobile); }
+}
+
 @media (max-width: 699px) {
   .content { padding: 24px 20px 64px; gap: 48px; }
   .heroCopy { gap: 24px; }

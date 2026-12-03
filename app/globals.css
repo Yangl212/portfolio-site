@@ -139,6 +139,7 @@ body {
   --type-detail-title: 600 1.125rem / 1.4 var(--font-satoshi);
   --type-label-size: .75rem;
   --type-section-label: 500 var(--type-label-size) / 1.4 var(--font-satoshi);
+  --type-project-meta-mobile: 400 .8125rem / 1.45 var(--font-satoshi);
 
   background: var(--page-bg);
   color: var(--text);

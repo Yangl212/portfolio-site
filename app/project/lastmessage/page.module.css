@@ -259,6 +259,10 @@
   .study { grid-template-columns: 280px minmax(0, 1fr); gap: 48px; align-items: start; }
   .study figcaption { order: -1; padding-top: 4px; }
 }
+@media (max-width: 809px) {
+  .meta dd { font: var(--type-project-meta-mobile); text-wrap: balance; }
+}
+
 @media (max-width: 599px) {
   .content { padding: 24px 20px 64px; gap: 44px; }
   .hero { gap: 24px; }
@@ -266,7 +270,6 @@
   .heroCopy { gap: 20px; }
   .heroImage { max-width: 350px; }
   .meta { gap: 20px; }
-  .meta dd { font-size: .875rem; }
   .sectionNav { gap: 0 22px; }
   .caseSection { gap: 28px; }
   .caseSection + .caseSection { padding-top: 36px; }
