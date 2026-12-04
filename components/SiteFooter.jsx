@@ -2,6 +2,8 @@ import { t } from "../lib/dictionary"
 
 import styles from "./site-shell.module.css"
 
+export const SITE_CONTACT_EMAIL = "Lelework1211@gmail.com"
+
 /* Interior pages default to the same compact closing line.
    The line itself prints the way every other closing statement on the site
    does - two ink plates, a pixel or two out of register, screened together
@@ -24,7 +26,7 @@ export function SiteFooter({ className = "", compact = true, locale = "en" }) {
         </span>
       </h2>
       <nav className={styles.footerContact} aria-label="Contact Lele Yang">
-        <a href="mailto:Lelework1211@gmail.com">Lelework1211@gmail.com</a>
+        <a href={`mailto:${SITE_CONTACT_EMAIL}`}>{SITE_CONTACT_EMAIL}</a>
         <a href="https://www.linkedin.com/in/leleyang1211" target="_blank" rel="noreferrer">
           LinkedIn <span aria-hidden="true">↗</span>
         </a>

@@ -2,7 +2,7 @@ import { ProjectNav } from "../../../components/ProjectNav"
 import { ProjectQuickNav } from "../../../components/ProjectQuickNav"
 import { ScrollLink } from "../../../components/ScrollLink"
 import { Reveal } from "../../../components/Reveal"
-import { SiteFooter } from "../../../components/SiteFooter"
+import { SITE_CONTACT_EMAIL, SiteFooter } from "../../../components/SiteFooter"
 import { SiteHeader } from "../../../components/SiteHeader"
 import { trackHome } from "../../../lib/projects"
 import { projectShareCard } from "../../../lib/share"
@@ -110,6 +110,12 @@ const cast = ["jumprope", "duo", "solo", "finish", "cheer"].map((name) => ({
 const stickers = ["run", "bike", "swim", "yoga", "tiaosheng", "hiking", "basketball", "football", "wangqiu", "hiit", "huachuan", "juzhong", "panyan", "quanji"]
 const stickerTilt = [-5, 3, -2, 6, -4, 2, 5]
 
+const pairedResults = [
+  { group: "friends", bothFinished: 2, oneFinished: 2 },
+  { group: "similar", bothFinished: 2, oneFinished: 0 },
+  { group: "different", bothFinished: 0, oneFinished: 2 }
+]
+
 const copy = {
   en: {
     hero: {
@@ -129,27 +135,28 @@ const copy = {
       statusLabel: "Status",
       status: "First round of user testing complete on TestFlight",
       action: "See the design features",
+      testAction: "See the first user test",
       heroAlt: "Mockup of BUBU Daily’s App Store listing on an iPhone, showing the app icon and the first two promotional screenshots"
     },
     why: {
       kicker: "01",
-      heading: "User pain points",
-      lead: "On social media, I saw people look for a weight-loss buddy to check in with and stay accountable.",
+      heading: "User pain points and inspiration",
+      lead: "On social media I often see people forming weight-loss groups on their own. They post their height and weight, hoping to find a similar “buddy” to check in with and keep each other accountable. Many buddies found this way disappear after three or four days.",
       rules: [
         {
           label: "01",
-          title: "Finding the right buddy",
-          body: "Requests to pair up get buried in comment threads. BUBU matches buddies by height and weight."
+          title: "Finding a buddy is hard",
+          body: "Comment threads run long, so many requests to team up go unanswered while the posts with the most replies stay near the top. I felt these people needed a way to find the right partner."
         },
         {
           label: "02",
-          title: "Keeping up the habit",
-          body: "When one buddy stops checking in, the other can lose momentum too. BUBU rewards milestones and ends a match after three consecutive missed days."
+          title: "Rewards and consequences",
+          body: "When one buddy misses a few days, the other can lose momentum too. The app celebrates small milestones. After three days in a row without a check-in, the pair loses and the match ends, so people who keep logging can find a new buddy."
         },
         {
           label: "03",
-          title: "Keeping check-ins private",
-          body: "Some people want a buddy without a public profile or chat. BUBU keeps the interaction focused on check-ins."
+          title: "Privacy",
+          body: "Many people trying to lose weight aren’t happy with their bodies right now. The app plays down the social side. Buddies mainly ask each other for tasty low-calorie recipes."
         }
       ]
     },
@@ -300,14 +307,30 @@ const copy = {
     firstRound: {
       kicker: "09",
       heading: "First round of user testing",
+      lead: "I wanted to see where people got stuck in everyday use and whether buddies would keep checking in together.",
       setupHeading: "Test setup",
-      setup: "The TestFlight round ran for 14 days. Some participants checked in on their own, eight teamed up with a friend, and eight were randomly matched by the app. Of the four randomly matched pairs, two had similar heights and weights and two had larger differences.",
+      setup: "I invited people to try BUBU for two weeks on TestFlight. Logging a meal, exercise, or weight counted as a check-in for the day. Three missed days in a row ended the challenge.",
+      groups: [
+        { title: "Solo check-ins", body: "Participants logged on their own under the same check-in rules." },
+        { title: "Paired with a friend", body: "Eight participants formed four pairs with friends they already knew." },
+        { title: "Randomly matched", body: "The app matched eight other participants into four pairs. Two pairs had similar heights and weights. The other two had larger differences." }
+      ],
       resultsHeading: "Results and feedback",
-      results: "Participants who completed the challenge went the full two weeks without missing three days in a row.",
-      breakdown: [
-        "Six people in the friend group finished. Both buddies finished in two pairs, and one buddy finished in each of the other two pairs.",
-        "In the randomly matched group, both buddies finished in the two pairs with similar heights and weights. In each of the two pairs with larger differences, one buddy finished."
-      ]
+      results: "Six people finished in the friend group and six in the randomly matched group. Everyone who finished went the full two weeks without missing three check-ins in a row.",
+      tableCaption: "Check-in outcomes (number of pairs)",
+      tableHeadings: ["Group", "Both finished", "One finished"],
+      resultGroups: {
+        friends: "Paired with a friend",
+        similar: "Random match · similar height and weight",
+        different: "Random match · larger differences"
+      },
+      application: {
+        title: "Want to try BUBU?",
+        note: "Apply by email. If your application is approved, I’ll send you a TestFlight invitation.",
+        action: "Apply to test BUBU",
+        subject: "BUBU TestFlight application",
+        message: "Hi Lele,\r\n\r\nI’d like to try BUBU on TestFlight. You can send the invitation to this email address."
+      }
     }
   },
   zh: {
@@ -328,27 +351,28 @@ const copy = {
       statusLabel: "状态",
       status: "已在 TestFlight 完成第一轮用户测试",
       action: "查看设计功能",
+      testAction: "查看第一轮测试",
       heroAlt: "iPhone 上的 BUBU Daily App Store 页面预览，展示了 App 图标和前两张宣传图"
     },
     why: {
       kicker: "01",
-      heading: "用户痛点",
-      lead: "我在社交平台上看到，很多人想找个减脂搭子，一起记录、互相督促。",
+      heading: "用户痛点与灵感来源",
+      lead: "我常常在社交平台上看到有人自发组成减脂小队。他们会写上自己的身高体重，想找个接近的“搭子”一起汇报进度，互相监督、共同进步。但这样找来的搭档，经常坚持三四天就消失了。",
       rules: [
         {
           label: "01",
-          title: "合适的搭子难找",
-          body: "组队留言容易被淹没。BUBU 根据身高和体重匹配搭子。"
+          title: "找搭子不容易",
+          body: "评论区太长，有些组队请求没收到回复，回复多的反而总排在前面。我想搭个平台，帮他们匹配到合适的同伴。"
         },
         {
           label: "02",
-          title: "一起坚持不容易",
-          body: "搭子断更容易让人泄气。阶段奖励鼓励打卡，连续三天未打卡就解除配对。"
+          title: "激励与惩罚机制",
+          body: "搭子有几天没打卡，也会影响另一方的动力。App 会给阶段性的小奖励，连续 3 天没打卡会自动判输、解除匹配，让愿意坚持打卡的人可以找新的搭子。"
         },
         {
           label: "03",
-          title: "想组队，也想保留隐私",
-          body: "有人只想安心记录。BUBU 省去公开资料和聊天，把互动集中在打卡上。"
+          title: "隐私问题",
+          body: "想要减脂的人有时不太满意自己当前的身体情况。所以我把 App 的社交功能做得简单一些，搭子之间主要互相问问好吃的低卡菜谱。"
         }
       ]
     },
@@ -496,14 +520,30 @@ const copy = {
     firstRound: {
       kicker: "09",
       heading: "第一轮测试",
+      lead: "这一轮我想先看看大家平时用起来有没有哪里不顺，也想看看组队之后，两个人会不会一起坚持打卡。",
       setupHeading: "测试设置",
-      setup: "这轮 TestFlight 测试为期两周（14 天）。有的参与者独立打卡，8 人和朋友组队，另有 8 人由系统随机配对。随机配对的 4 对中，2 对身高、体重相近，另 2 对差距较大。",
+      setup: "我邀请大家在 TestFlight 上试用两周，一共 14 天。记下一餐、一次运动或体重，都算当天打了卡。连续三天没打卡，挑战就会结束。",
+      groups: [
+        { title: "独立打卡", body: "用单人模式，按同样的规则记录和打卡。" },
+        { title: "和朋友组队", body: "8 人自己找朋友组队，组成 4 对。" },
+        { title: "系统随机配对", body: "另外 8 人由系统随机配成 4 对。2 对身高体重比较接近，2 对差距比较大。" }
+      ],
       resultsHeading: "结果与反馈",
-      results: "完成打卡挑战的用户在两周内都没有连续三天漏打卡。",
-      breakdown: [
-        "朋友组队有 6 人完成。2 对搭子双方都完成了打卡，另外 2 对各有 1 人完成。",
-        "随机配对中，身高、体重相近的 2 对双方都完成了打卡，差距较大的 2 对各有 1 人完成。"
-      ]
+      results: "朋友组队和随机配对各有 6 人完成了挑战。这些用户在两周内都没有连续三天漏打卡。",
+      tableCaption: "组队打卡结果（按对统计）",
+      tableHeadings: ["组队方式", "两人都完成", "只有一人完成"],
+      resultGroups: {
+        friends: "朋友组队",
+        similar: "随机配对 · 身高体重相近",
+        different: "随机配对 · 身高体重差距较大"
+      },
+      application: {
+        title: "想试试 BUBU？",
+        note: "发封邮件申请。通过后，我会用 TestFlight 发邀请给你。",
+        action: "申请 TestFlight 测试",
+        subject: "BUBU TestFlight 测试申请",
+        message: "你好，我想参加 BUBU 的 TestFlight 测试。\r\n\r\n请把邀请发到我的发件邮箱。"
+      }
     }
   }
 }
@@ -579,6 +619,9 @@ function Glyph({ icon, size }) {
 export default function BubuPage({ track = "product", locale = "en" }) {
   const t = copy[locale] || copy.en
   const [start, week, race, recipe] = t.how.beats
+  const { firstRound } = t
+  const { application } = firstRound
+  const applicationHref = `mailto:${SITE_CONTACT_EMAIL}?subject=${encodeURIComponent(application.subject)}&body=${encodeURIComponent(application.message)}`
 
   return (
     <main className={styles.page}>
@@ -618,6 +661,7 @@ export default function BubuPage({ track = "product", locale = "en" }) {
 
               <div className={`${styles.actions} ${styles.reveal}`} style={{ animationDelay: "240ms" }}>
                 <ScrollLink className={styles.action} href="#how">{t.hero.action} <span aria-hidden="true">&darr;</span></ScrollLink>
+                <ScrollLink className={styles.textAction} href="#shipping">{t.hero.testAction} <span aria-hidden="true">&darr;</span></ScrollLink>
               </div>
             </div>
 
@@ -807,21 +851,51 @@ export default function BubuPage({ track = "product", locale = "en" }) {
 
           <section id="shipping" className={styles.caseSection}>
             <div className={styles.sectionHeader}>
-              <p className={styles.kicker}>{t.firstRound.kicker}</p>
-              <h2>{t.firstRound.heading}</h2>
+              <p className={styles.kicker}>{firstRound.kicker}</p>
+              <h2>{firstRound.heading}</h2>
+              <p className={styles.sectionLead}>{firstRound.lead}</p>
             </div>
-            <div className={styles.testGrid}>
+            <div className={styles.testBlock}>
+              <h3>{firstRound.setupHeading}</h3>
+              <p>{firstRound.setup}</p>
+              <ul className={styles.testGroups}>
+                {firstRound.groups.map(({ title, body }) => (
+                  <li key={title}>
+                    <strong>{title}</strong>
+                    <p>{body}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className={styles.testBlock}>
+              <h3>{firstRound.resultsHeading}</h3>
+              <p>{firstRound.results}</p>
+              <table className={styles.testTable}>
+                <caption>{firstRound.tableCaption}</caption>
+                <thead>
+                  <tr>
+                    {firstRound.tableHeadings.map((heading) => <th key={heading} scope="col">{heading}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {pairedResults.map(({ group, bothFinished, oneFinished }) => (
+                    <tr key={group}>
+                      <th scope="row">{firstRound.resultGroups[group]}</th>
+                      <td>{bothFinished}</td>
+                      <td>{oneFinished}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className={styles.testInvite}>
               <div>
-                <h3>{t.firstRound.setupHeading}</h3>
-                <p>{t.firstRound.setup}</p>
+                <h3>{application.title}</h3>
+                <p>{application.note}</p>
               </div>
-              <div>
-                <h3>{t.firstRound.resultsHeading}</h3>
-                <p>{t.firstRound.results}</p>
-                <ul className={styles.testResults}>
-                  {t.firstRound.breakdown.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              </div>
+              <a className={styles.action} href={applicationHref}>
+                {application.action} <span aria-hidden="true">&rarr;</span>
+              </a>
             </div>
           </section>
 
