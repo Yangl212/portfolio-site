@@ -118,8 +118,8 @@ const copy = {
       titleA: "BUBU:",
       titleB: "Find your weight-loss buddy",
       lead: "BUBU is a weight-loss app that matches you with a buddy of similar height and weight. Every entry you log is kept in your journal, where it becomes a record worth keeping",
-      storeLabel: "App Store",
-      store: "Working build · preparing submission",
+      storeLabel: "BUBU Daily",
+      store: "TestFlight beta",
       roleLabel: "Role",
       role: "Product design, UI, illustration",
       scopeLabel: "Scope",
@@ -127,29 +127,29 @@ const copy = {
       platformLabel: "Platform",
       platform: "iOS",
       statusLabel: "Status",
-      status: "Built, heading into TestFlight",
+      status: "First round of user testing complete on TestFlight",
       action: "See the design features",
-      heroAlt: "BUBU Daily's App Store page on an iPhone: the app icon, a Get button, Health & Fitness, and the first two promo screenshots"
+      heroAlt: "Mockup of BUBU Daily’s App Store listing on an iPhone, showing the app icon and the first two promotional screenshots"
     },
     why: {
       kicker: "01",
-      heading: "User pain points and inspiration",
-      lead: "On social media I often see people forming weight-loss groups on their own. They post their height and weight, hoping to find a similar “buddy” to report their progress to, so the two can keep each other accountable and improve together. But buddies found this way are unreliable: many disappear after three or four days.",
+      heading: "User pain points",
+      lead: "On social media, I saw people look for a weight-loss buddy to check in with and stay accountable.",
       rules: [
         {
           label: "01",
-          title: "Finding a buddy is hard",
-          body: "Comment threads run long, so many requests to team up never get a reply, while the posts with the most replies take over the top of the thread. I felt these people needed a platform that matches them with the right partner."
+          title: "Finding the right buddy",
+          body: "Requests to pair up get buried in comment threads. BUBU matches buddies by height and weight."
         },
         {
           label: "02",
-          title: "Rewards and consequences",
-          body: "Most buddy pairs lose momentum after a few missed days, and that drags the other person down too. So the app should celebrate small milestones, and after three days in a row without a check-in, a pair automatically loses and is unmatched, so people who keep logging can find a new buddy."
+          title: "Keeping up the habit",
+          body: "When one buddy stops checking in, the other can lose momentum too. BUBU rewards milestones and ends a match after three consecutive missed days."
         },
         {
           label: "03",
-          title: "Privacy",
-          body: "Most people trying to lose weight aren't happy with their bodies right now. So the app plays down the social side and doesn't ask users to pick a name. Most of what buddies do together is ask each other for tasty low-calorie recipes."
+          title: "Keeping check-ins private",
+          body: "Some people want a buddy without a public profile or chat. BUBU keeps the interaction focused on check-ins."
         }
       ]
     },
@@ -297,25 +297,17 @@ const copy = {
       heading: "Promotional images",
       names: ["Buddy Up", "Dear Diary", "Snap & Log It", "Level Up", "Yay, Nailed It"]
     },
-    shipping: {
+    firstRound: {
       kicker: "09",
-      heading: "Shipping",
-      lead: "Development has wrapped up for now; next come TestFlight, the App Store page and review",
-      doneLabel: "Done",
-      done: [
-        "High-fidelity design and development complete",
-        "Icon design",
-        "Solo and paired modes",
-        "The app's core logic"
-      ],
-      leftLabel: "Still to do",
-      left: [
-        "A TestFlight round with real users",
-        "Turn the exercises into a full sticker set",
-        "App Store screenshots and copy",
-        "Submit for review, then handle any changes it asks for"
-      ],
-      limit: "This TestFlight round mainly tests two things: 1. whether any logic errors remain in everyday use, which means following up with users promptly; 2. how long matching should take, and how wide the weight and goal range for a match can be, which needs more research data to settle."
+      heading: "First round of user testing",
+      setupHeading: "Test setup",
+      setup: "The TestFlight round ran for 14 days. Some participants checked in on their own, eight teamed up with a friend, and eight were randomly matched by the app. Of the four randomly matched pairs, two had similar heights and weights and two had larger differences.",
+      resultsHeading: "Results and feedback",
+      results: "Participants who completed the challenge went the full two weeks without missing three days in a row.",
+      breakdown: [
+        "Six people in the friend group finished. Both buddies finished in two pairs, and one buddy finished in each of the other two pairs.",
+        "In the randomly matched group, both buddies finished in the two pairs with similar heights and weights. In each of the two pairs with larger differences, one buddy finished."
+      ]
     }
   },
   zh: {
@@ -325,8 +317,8 @@ const copy = {
       titleA: "BUBU：",
       titleB: ["寻找属于你的", "减肥搭子"],
       lead: "BUBU是一个会根据你提供的身高体重智能寻找相似搭子的减脂软件，你的每一次记录都会留存于手账本中，成为珍贵的记录",
-      storeLabel: "App Store",
-      store: "开发已完成 · 正在准备上架",
+      storeLabel: "BUBU Daily",
+      store: "TestFlight 测试版",
       roleLabel: "我的角色",
       role: "产品设计、UI、插画",
       scopeLabel: "范围",
@@ -334,29 +326,29 @@ const copy = {
       platformLabel: "平台",
       platform: "iOS",
       statusLabel: "状态",
-      status: "开发完成，准备进入TestFlight",
+      status: "已在 TestFlight 完成第一轮用户测试",
       action: "查看设计功能",
-      heroAlt: "iPhone 上 BUBU Daily 的 App Store 页面：App 图标、获取按钮、健康健美类别，以及前两张宣传图"
+      heroAlt: "iPhone 上的 BUBU Daily App Store 页面预览，展示了 App 图标和前两张宣传图"
     },
     why: {
       kicker: "01",
-      heading: "用户痛点与灵感来源",
-      lead: "我常常会在社交平台上看到很多人自发的组成减脂小队，他们通常会写上自己的身高体重，想寻找一个接近的“搭子”一起进行减脂汇报，互相监督共同进步。然而这样找的搭档却非常不稳定，经常会出现坚持了三四天就消失的情况。",
+      heading: "用户痛点",
+      lead: "我在社交平台上看到，很多人想找个减脂搭子，一起记录、互相督促。",
       rules: [
         {
           label: "01",
-          title: "搭子的寻找困难",
-          body: "由于评论区的冗长，有些人发出的请求组队其实并没有获得回复，反而回复多的人会更占据评论区的前排，我认为应该搭建一个平台为他们匹配到合适的同伴。"
+          title: "合适的搭子难找",
+          body: "组队留言容易被淹没。BUBU 根据身高和体重匹配搭子。"
         },
         {
           label: "02",
-          title: "激励与惩罚机制",
-          body: "多数结成“搭子”的队伍会因为几日的缺失而丧失动力，同时也会对另一方产生影响。因此在app中应该设置小阶段的胜利鼓励，同时引入连续3日未打卡自动判输并取消匹配的机制，让愿意坚持打卡的人也可以有新的搭子。"
+          title: "一起坚持不容易",
+          body: "搭子断更容易让人泄气。阶段奖励鼓励打卡，连续三天未打卡就解除配对。"
         },
         {
           label: "03",
-          title: "隐私问题",
-          body: "多数想要减脂的人并不满意自己当前的身体情况。因此本app会削弱社交属性，也不会要求用户自己取名。更多的搭子交互只存在于互相询问美味的低卡菜谱。"
+          title: "想组队，也想保留隐私",
+          body: "有人只想安心记录。BUBU 省去公开资料和聊天，把互动集中在打卡上。"
         }
       ]
     },
@@ -501,25 +493,17 @@ const copy = {
       heading: "宣传图",
       names: ["与搭子一起刷脂", "写手帐收藏旅程", "用拍照写下日常", "凭徽章追逐向前", "恭喜完成使命"]
     },
-    shipping: {
+    firstRound: {
       kicker: "09",
-      heading: "上架",
-      lead: "当前开发告一段落，下一步是 TestFlight、准备 App Store 页面并送审",
-      doneLabel: "已完成",
-      done: [
-        "高保真设计并开发完成",
-        "icon与图标设计",
-        "双人和单人两种模式",
-        "App运行逻辑"
-      ],
-      leftLabel: "还要做这些",
-      left: [
-        "找真实用户进行一轮 TestFlight",
-        "视觉化运动项目，制作一整套表情包",
-        "App Store 的截图和文案",
-        "送审，再处理审核提出的修改"
-      ],
-      limit: "这一轮 TestFlight 主要测试：1. 是否还有使用逻辑上的错误，需要与用户进行及时的跟进；2. 对于匹配时间与宽泛匹配对象体重与目标的额度还需要更多的调研数据支撑。"
+      heading: "第一轮测试",
+      setupHeading: "测试设置",
+      setup: "这轮 TestFlight 测试为期两周（14 天）。有的参与者独立打卡，8 人和朋友组队，另有 8 人由系统随机配对。随机配对的 4 对中，2 对身高、体重相近，另 2 对差距较大。",
+      resultsHeading: "结果与反馈",
+      results: "完成打卡挑战的用户在两周内都没有连续三天漏打卡。",
+      breakdown: [
+        "朋友组队有 6 人完成。2 对搭子双方都完成了打卡，另外 2 对各有 1 人完成。",
+        "随机配对中，身高、体重相近的 2 对双方都完成了打卡，差距较大的 2 对各有 1 人完成。"
+      ]
     }
   }
 }
@@ -823,25 +807,22 @@ export default function BubuPage({ track = "product", locale = "en" }) {
 
           <section id="shipping" className={styles.caseSection}>
             <div className={styles.sectionHeader}>
-              <p className={styles.kicker}>{t.shipping.kicker}</p>
-              <h2>{t.shipping.heading}</h2>
-              <p className={styles.sectionLead}>{t.shipping.lead}</p>
+              <p className={styles.kicker}>{t.firstRound.kicker}</p>
+              <h2>{t.firstRound.heading}</h2>
             </div>
-            <div className={styles.shipGrid}>
+            <div className={styles.testGrid}>
               <div>
-                <p className={styles.microLabel}>{t.shipping.doneLabel}</p>
-                <ul className={styles.shipList} data-done="">
-                  {t.shipping.done.map((item) => <li key={item}>{item}</li>)}
-                </ul>
+                <h3>{t.firstRound.setupHeading}</h3>
+                <p>{t.firstRound.setup}</p>
               </div>
               <div>
-                <p className={styles.microLabel}>{t.shipping.leftLabel}</p>
-                <ul className={styles.shipList}>
-                  {t.shipping.left.map((item) => <li key={item}>{item}</li>)}
+                <h3>{t.firstRound.resultsHeading}</h3>
+                <p>{t.firstRound.results}</p>
+                <ul className={styles.testResults}>
+                  {t.firstRound.breakdown.map((item) => <li key={item}>{item}</li>)}
                 </ul>
               </div>
             </div>
-            <p className={styles.limitNote}>{t.shipping.limit}</p>
           </section>
 
           <ProjectNav slug="bubu" track={track} locale={locale} styles={styles} />
