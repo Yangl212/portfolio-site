@@ -38,7 +38,7 @@
 .heroFacts dd { font-size: .9375rem; line-height: 1.55; }
 .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .meta dd { margin-top: 8px; font-size: .875rem; }
-.timelineMobile { display: none; }
+.metaMobile { display: none; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
 .action, .textLink { min-height: 44px; display: inline-flex; justify-content: center; align-items: center; gap: 16px; font-size: .875rem; font-weight: 500; }
 .action { padding: 14px 20px; color: var(--inverse); background: var(--text); }
@@ -164,8 +164,8 @@
 
 @media (max-width: 809px) {
   .meta dd { font: var(--type-project-meta-mobile); text-wrap: balance; }
-  .timelineDesktop { display: none; }
-  .timelineMobile { display: inline; white-space: nowrap; }
+  .metaDesktop { display: none; }
+  .metaMobile { display: inline; white-space: nowrap; }
 }
 
 @media (max-width: 599px) {
