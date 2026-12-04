@@ -44,12 +44,12 @@ function ExperienceEntry({ entry }) {
       >
         <span className={styles.summaryBody}>
           <span className={styles.entryTitle}>{entry.title} @ <strong>{entry.company}</strong></span>
-          <span className={styles.entryMeta}>{entry.dates} · {entry.place}</span>
+          <span className={styles.entryMeta}>
+            <Icon src={entry.icon} initial={entry.company[0]} open={open} />
+            <span>{entry.dates} · {entry.place}</span>
+          </span>
         </span>
-        <span className={styles.entryControls} aria-hidden="true">
-          <Icon src={entry.icon} initial={entry.company[0]} open={open} />
-          <span className={styles.plus} data-open={open}>+</span>
-        </span>
+        <span className={styles.plus} data-open={open} aria-hidden="true">+</span>
       </button>
       <div className={styles.detailsCollapse} data-open={open}>
         <div className={styles.detailsInner} id={bodyId}>

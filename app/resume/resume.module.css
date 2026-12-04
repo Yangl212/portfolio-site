@@ -180,10 +180,12 @@
 
 /* ---------- a section: a label, and everything under it ---------- */
 .section {
+  --company-logo-size: 36px;
+  --company-logo-column: calc(var(--company-logo-size) + 12px);
   display: grid;
-  grid-template-columns: minmax(88px, 120px) minmax(0, 1fr);
+  grid-template-columns: minmax(88px, 104px) minmax(0, 1fr);
   align-items: start;
-  gap: 4px clamp(20px, 4vw, 32px);
+  gap: 4px var(--company-logo-column);
   padding-top: clamp(24px, 3.4vw, 36px);
   border-top: 1px solid var(--border);
 }
@@ -240,9 +242,12 @@
 }
 
 .icon {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  width: var(--company-logo-size);
+  height: var(--company-logo-size);
   border-radius: 9px;
   overflow: hidden;
   background: var(--text);
@@ -316,14 +321,18 @@
 }
 
 .summary {
+  position: relative;
   display: flex;
   align-items: flex-start;
-  width: 100%;
+  /* The button covers the logo rail and starts its text at the body edge. */
+  width: calc(100% + var(--company-logo-column));
   gap: 12px;
   border: 0;
   background: none;
   padding: 0;
+  padding-inline-start: var(--company-logo-column);
   margin: 0;
+  margin-inline-start: calc(-1 * var(--company-logo-column));
   font: inherit;
   color: inherit;
   text-align: left;
@@ -337,19 +346,13 @@
   min-width: 0;
 }
 
-.entryControls {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 10px;
-}
-
 .plus {
   flex-shrink: 0;
   display: grid;
   place-items: center;
   width: 22px;
   height: 22px;
+  margin-top: 2px;
   border: 1px solid rgba(34, 34, 34, 0.28);
   border-radius: 50%;
   color: var(--muted);
@@ -497,6 +500,8 @@
 
 @media (max-width: 640px) {
   .section {
+    --company-logo-size: 28px;
+    --company-logo-column: 0px;
     grid-template-columns: 1fr;
     gap: 10px;
   }
@@ -509,5 +514,16 @@
   .entryTitle,
   .skillLabel {
     font-size: 1rem;
+  }
+
+  .entryMeta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon {
+    position: static;
+    border-radius: 7px;
   }
 }
