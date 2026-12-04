@@ -42,12 +42,21 @@ function ExperienceEntry({ entry }) {
         aria-controls={bodyId}
         onClick={() => setOpen((value) => !value)}
       >
+        <Icon src={entry.icon} initial={entry.company[0]} open={open} />
         <span className={styles.summaryBody}>
-          <span className={styles.entryTitle}>{entry.title} @ <strong>{entry.company}</strong></span>
-          <span className={styles.entryMeta}>
-            <Icon src={entry.icon} initial={entry.company[0]} open={open} />
-            <span>{entry.dates} · {entry.place}</span>
+          <span className={styles.entryTitle}>
+            {entry.mobileTitle ? (
+              <>
+                <span className={styles.fullTitle}>{entry.title}</span>
+                <span className={styles.mobileTitle}>{entry.mobileTitle}</span>
+              </>
+            ) : entry.title}{" "}
+            <span className={styles.entryCompany}>
+              <span className={styles.companySeparator}>@ </span>
+              <strong>{entry.company}</strong>
+            </span>
           </span>
+          <span className={styles.entryMeta}>{entry.dates} · {entry.place}</span>
         </span>
         <span className={styles.plus} data-open={open} aria-hidden="true">+</span>
       </button>

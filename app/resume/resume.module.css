@@ -303,6 +303,10 @@
   font-weight: 700;
 }
 
+.mobileTitle {
+  display: none;
+}
+
 .entryMeta {
   margin: 1px 0 0;
   color: var(--muted);
@@ -402,9 +406,10 @@
 /* A reserved spot for photos from the job itself - dashed placeholders
    until real ones are dropped in, same convention as .avatar. */
 .photos {
+  --photo-gap: 10px;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--photo-gap);
   margin: 14px 0 0;
 }
 
@@ -500,7 +505,6 @@
 
 @media (max-width: 640px) {
   .section {
-    --company-logo-size: 28px;
     --company-logo-column: 0px;
     grid-template-columns: 1fr;
     gap: 10px;
@@ -516,14 +520,66 @@
     font-size: 1rem;
   }
 
+  .experienceEntry {
+    --company-logo-size: 44px;
+    --company-logo-gap: 14px;
+    --summary-text-inset: calc(var(--company-logo-size) + var(--company-logo-gap));
+  }
+
+  .summary {
+    gap: 0;
+  }
+
+  .summaryBody {
+    margin-inline-start: var(--company-logo-gap);
+  }
+
+  .plus {
+    margin-inline-start: 8px;
+  }
+
+  .entryTitle {
+    text-wrap: balance;
+  }
+
+  .entryCompany {
+    display: block;
+    margin-block-start: 2px;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .companySeparator,
+  .fullTitle {
+    display: none;
+  }
+
+  .mobileTitle {
+    display: inline;
+  }
+
   .entryMeta {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    margin-block-start: 4px;
+    line-height: 1.4;
+    text-wrap: pretty;
   }
 
   .icon {
     position: static;
-    border-radius: 7px;
+    border-radius: 10px;
+  }
+
+  .detailsCollapse,
+  .photos {
+    margin-inline-start: var(--summary-text-inset);
+  }
+
+  .photo {
+    height: auto;
+    aspect-ratio: 132 / 96;
+  }
+
+  .photo:not(:only-child) {
+    width: min(132px, calc((100% - var(--photo-gap)) / 2));
   }
 }
