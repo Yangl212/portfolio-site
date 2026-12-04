@@ -186,7 +186,7 @@ export function SiteHeader({
             onClick={closeMenu}
             prefetch={false}
           >
-            {copy.nav.resume} <span aria-hidden="true">&#8594;</span>
+            {copy.nav.resume}
           </Link>
           {renderLocaleSwitch()}
         </nav>

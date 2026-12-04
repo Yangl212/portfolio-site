@@ -207,12 +207,14 @@
 .section {
   display: grid;
   grid-template-columns: minmax(88px, 128px) minmax(0, 1fr);
+  align-items: baseline;
   gap: 4px clamp(20px, 4vw, 40px);
   padding-top: clamp(28px, 3.4vw, 40px);
   border-top: 1px solid var(--border);
 }
 
 .label {
+  margin: 0;
   font: var(--type-subsection-title);
   letter-spacing: -.02em;
   color: var(--text);
@@ -358,6 +360,8 @@
 .summaryBody {
   flex: 1;
   min-width: 0;
+  /* The job title supplies the first baseline for the section grid. */
+  align-self: baseline;
 }
 
 .plus {
@@ -521,6 +525,7 @@
 @media (max-width: 640px) {
   .section {
     grid-template-columns: 1fr;
+    align-items: start;
     gap: 10px;
   }
 }
