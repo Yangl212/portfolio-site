@@ -131,10 +131,8 @@
 
 .name {
   margin: 0;
-  font-family: var(--font-satoshi);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font: var(--type-page-title);
+  letter-spacing: -.045em;
 }
 
 .role {
@@ -215,8 +213,9 @@
 }
 
 .label {
-  font-size: 0.9375rem;
-  color: var(--muted);
+  font: var(--type-subsection-title);
+  letter-spacing: -.02em;
+  color: var(--text);
 }
 
 .entries {
@@ -523,10 +522,5 @@
   .section {
     grid-template-columns: 1fr;
     gap: 10px;
-  }
-
-  .label {
-    font-weight: 600;
-    color: var(--text);
   }
 }

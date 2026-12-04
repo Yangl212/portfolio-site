@@ -250,7 +250,7 @@ export default function InflanklandPage() {
           <div className={styles.bodyContent}>
             {sections.map((section) => (
               <section key={section.kicker} className={styles.section}>
-                <h3 className={styles.kicker}>{section.kicker}</h3>
+                <p className={styles.kicker}>{section.kicker}</p>
                 {section.items.map((item, index) => (
                   <SectionItem key={index} item={item} />
                 ))}

@@ -111,10 +111,8 @@
    word struck out of it is all the emphasis it needs. */
 .title {
   margin: 0 0 clamp(28px, 3.4vw, 46px);
-  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  font: var(--type-page-title);
+  letter-spacing: -.045em;
 }
 
 .statement {

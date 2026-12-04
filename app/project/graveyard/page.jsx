@@ -193,7 +193,7 @@ export default function GraveyardPage({ track = "product", locale = "en" }) {
             <ProjectQuickNav slug="graveyard" track={track} locale={locale} />
             <section id="problem" className={styles.section}>
               <div className={styles.kickerColumn}>
-                <h3 className={styles.kicker}>{t.problem.kicker}</h3>
+                <p className={styles.kicker}>{t.problem.kicker}</p>
                 <div className={styles.figurePortrait}>
                   <img
                     src="/framer-assets/images/230be045efbfe0922d1a7719dc1c67095f348b31.png"
@@ -208,7 +208,7 @@ export default function GraveyardPage({ track = "product", locale = "en" }) {
             </section>
 
             <section id="research" className={styles.section}>
-              <h3 className={styles.kicker}>{t.research.kicker}</h3>
+              <p className={styles.kicker}>{t.research.kicker}</p>
               <h2 className={styles.heading}>{t.research.heading}</h2>
               <p className={styles.body}>{t.research.p1}</p>
               <p className={styles.body}>{t.research.p2}</p>
@@ -222,7 +222,7 @@ export default function GraveyardPage({ track = "product", locale = "en" }) {
             </section>
 
             <section id="concept" className={styles.section}>
-              <h3 className={styles.kicker}>{t.concept.kicker}</h3>
+              <p className={styles.kicker}>{t.concept.kicker}</p>
               <h2 className={styles.heading}>{t.concept.heading}</h2>
               <p className={styles.body}>{t.concept.p1}</p>
 
@@ -234,14 +234,14 @@ export default function GraveyardPage({ track = "product", locale = "en" }) {
             </section>
 
             <section id="experience" className={styles.section}>
-              <h3 className={styles.kicker}>{t.experience.kicker}</h3>
+              <p className={styles.kicker}>{t.experience.kicker}</p>
               <h2 className={styles.heading}>{t.experience.heading}</h2>
               <p className={styles.body}>{t.experience.p1}</p>
               <p className={styles.body}>{t.experience.p2}</p>
             </section>
 
             <section id="visual-design" className={styles.section}>
-              <h3 className={styles.kicker}>{t.visual.kicker}</h3>
+              <p className={styles.kicker}>{t.visual.kicker}</p>
               <h2 className={styles.heading}>{t.visual.heading}</h2>
               <p className={styles.body}>{t.visual.p1}</p>
               <p className={styles.body}>{t.visual.p2}</p>

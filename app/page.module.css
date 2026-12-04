@@ -22,7 +22,7 @@
 
 .sectionHeader { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 22px 0 0; }
 .sectionHeader h2, .sectionHeader p, .featuredCopy h3, .featuredCopy p { margin: 0; }
-.sectionHeader h2 { font-family: var(--font-satoshi); font-size: 1rem; font-weight: 600; line-height: 1.3; letter-spacing: 0.02em; text-transform: uppercase; }
+.sectionHeader h2 { font: var(--type-section-title); letter-spacing: -.035em; }
 .sectionHeader p { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
 
 .featuredList { display: flex; flex-direction: column; }

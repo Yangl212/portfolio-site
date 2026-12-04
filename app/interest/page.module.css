@@ -28,11 +28,8 @@
 
 .heroTitle {
   margin: 0;
-  font-family: var(--font-satoshi);
-  font-weight: 400;
-  font-size: 149px;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font: var(--type-page-title);
+  letter-spacing: -.045em;
   text-transform: uppercase;
 }
 
@@ -88,10 +85,8 @@
 
 .sectionTitle {
   margin: 0;
-  font-family: var(--font-satoshi);
-  font-weight: 500;
-  font-size: 24px;
-  line-height: 1.4;
+  font: var(--type-section-title);
+  letter-spacing: -.035em;
 }
 
 .sectionDescription {
@@ -184,10 +179,8 @@
 }
 
 .travelDate {
-  font-family: var(--font-satoshi);
-  font-weight: 500;
-  font-size: 24px;
-  line-height: 1.4;
+  font: var(--type-subsection-title);
+  letter-spacing: -.02em;
 }
 
 .reveal {
@@ -212,10 +205,6 @@
 }
 
 @media (max-width: 1439px) {
-  .heroTitle {
-    font-size: 72px;
-  }
-
   .introText {
     font-size: 29px;
   }
@@ -247,10 +236,6 @@
   .hero {
     gap: 32px;
     padding-bottom: 120px;
-  }
-
-  .heroTitle {
-    font-size: 36px;
   }
 
   .introText {

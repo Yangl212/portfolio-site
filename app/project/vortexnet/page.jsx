@@ -142,8 +142,10 @@ const copy = {
       titleB: "金融仪表盘",
       roleLabel: "角色",
       role: "UI/UX 设计实习生",
+      roleMobile: ["UI/UX设计", "实习生"],
       timelineLabel: "周期",
       timeline: "2025 年 6 月–10 月",
+      timelineMobile: ["2025年", "6月-10月"],
       platformLabel: "平台",
       platform: "内部桌面工具",
       scopeLabel: "我负责的部分",
@@ -268,9 +270,23 @@ export default function VortexNetPage({ track = "product", locale = "en" }) {
               <h1 className={styles.reveal} style={{ animationDelay: "60ms" }}>{t.hero.titleA}<br />{t.hero.titleB}</h1>
               {t.hero.lead && <p className={`${styles.heroLead} ${styles.reveal}`} style={{ animationDelay: "120ms" }}>{t.hero.lead}</p>}
               <dl className={`${styles.meta} ${styles.reveal}`} style={{ animationDelay: "180ms" }}>
-                <div><dt>{t.hero.roleLabel}</dt><dd>{t.hero.role}</dd></div>
-                <div><dt>{t.hero.timelineLabel}</dt><dd>{t.hero.timeline}</dd></div>
-                <div><dt>{t.hero.platformLabel}</dt><dd>{t.hero.platform}</dd></div>
+                {[
+                  [t.hero.roleLabel, t.hero.role, t.hero.roleMobile],
+                  [t.hero.timelineLabel, t.hero.timeline, t.hero.timelineMobile],
+                  [t.hero.platformLabel, t.hero.platform]
+                ].map(([label, value, mobile]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>
+                      {mobile ? (
+                        <>
+                          <span className={styles.metaDesktop}>{value}</span>
+                          <span className={styles.metaMobile}>{mobile[0]}<br />{mobile[1]}</span>
+                        </>
+                      ) : value}
+                    </dd>
+                  </div>
+                ))}
               </dl>
               <dl className={`${styles.heroFacts} ${styles.reveal}`} style={{ animationDelay: "220ms" }}>
                 <div><dt>{t.hero.scopeLabel}</dt><dd>{t.hero.scope}</dd></div>

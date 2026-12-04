@@ -92,7 +92,7 @@ export function ResumeSheet({ track = "product", locale = "en", role, photo, edu
             <span className={styles.avatar}>
               {photo ? <img src={photo} alt="Lele Yang" /> : "Photo"}
             </span>
-            <p className={styles.name}>Lele Yang</p>
+            <h1 className={styles.name}>Lele Yang</h1>
             <p className={styles.role}>{role}</p>
             <p className={styles.contactRow}>
               <a href="mailto:lelework1211@gmail.com">lelework1211@gmail.com</a>

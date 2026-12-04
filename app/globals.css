@@ -132,6 +132,15 @@ html {
    system faces after that only cover the moment before the webfont
    arrives, or a machine that blocks it. */
 body {
+  /* Keep the type recipes on body so the Chinese font stack is available. */
+  --type-page-title: 500 clamp(2.25rem, 1.2rem + 3.5vw, 4.5rem) / 1.05 var(--font-satoshi);
+  --type-section-title: 500 clamp(1.8rem, 1.3rem + 2vw, 2.65rem) / 1.15 var(--font-satoshi);
+  --type-subsection-title: 500 clamp(1.25rem, 1.05rem + .6vw, 1.6rem) / 1.3 var(--font-satoshi);
+  --type-detail-title: 600 1.125rem / 1.4 var(--font-satoshi);
+  --type-label-size: .75rem;
+  --type-section-label: 500 var(--type-label-size) / 1.4 var(--font-satoshi);
+  --type-project-meta-mobile: 400 .8125rem / 1.45 var(--font-satoshi);
+
   background: var(--page-bg);
   color: var(--text);
   font-family: var(--font-satoshi);

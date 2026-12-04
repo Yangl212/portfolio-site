@@ -234,6 +234,7 @@
 }
 .clickHint[data-on="true"] { opacity: 1; }
 .hintArrow { width: clamp(26px, 3vw, 40px); height: auto; overflow: visible; }
+.hintArrowCompact { display: none; }
 .hintArrow path {
   fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 130; stroke-dashoffset: 130;
@@ -414,11 +415,23 @@
 
 @media (max-width: 860px) {
   .marg, .stampWrap, .strip { display: none; }
-  /* No room beside the word at this width, so all four corners collapse
-     to one place under it, with the arrow pointing back up. */
-  .clickHint, .clickHint[data-spot] { left: 50%; right: auto; bottom: auto; top: calc(100% + 6px); flex-direction: row; transform: translateX(-50%) rotate(-5deg); }
-  .clickHint[data-spot] .hintArrow { transform: scaleY(-1); }
-  .clickHint[data-spot][data-on="false"] { transform: translateX(-50%) rotate(-9deg) translateY(6px); }
+  /* The compact arrow's tip is at the center of its own SVG. Anchor that
+     point under the middle of the word, with the handwriting to its right. */
+  .clickHint[data-spot] {
+    --hint-arrow-width: 28px;
+    left: calc(50% - var(--hint-arrow-width) / 2);
+    right: auto;
+    bottom: auto;
+    top: calc(100% + 4px);
+    flex-direction: row;
+    transform: none;
+  }
+
+  .clickHint[data-spot] .hintArrow { width: var(--hint-arrow-width); flex: none; transform: none; }
+  .hintArrowWide { display: none; }
+  .hintArrowCompact { display: inline; }
+  .hintWord { transform: rotate(-5deg); }
+  .clickHint[data-spot][data-on="false"] { transform: translateY(6px); }
 }
 
 @media (max-width: 809px) {

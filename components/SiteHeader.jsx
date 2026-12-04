@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 import { dictionary, t } from "../lib/dictionary"
 import { withLocale } from "../lib/locale"
@@ -27,8 +27,18 @@ export function resumeUrlFor(track) {
   return resumeByTrack[track] || resumeByTrack.uiux
 }
 
-export function SiteHeader({ active = "/", track = "product", locale = "en" }) {
+export function SiteHeader({
+  active = "/",
+  track = "product",
+  locale = "en",
+  mobileList = false,
+  menuAvailable = true
+}) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const menuButton = useRef(null)
+  if (!menuAvailable && isMenuOpen) {
+    setIsMenuOpen(false)
+  }
   const pathname = usePathname()
   const copy = t(locale)
 
@@ -72,21 +82,69 @@ export function SiteHeader({ active = "/", track = "product", locale = "en" }) {
     { code: "zh", label: "中", switchTo: dictionary.zh.localeToggle.switchTo }
   ]
 
+  const languageLabel = locale === "zh" ? "语言" : "Language"
+
   const closeMenu = () => {
     setIsMenuOpen(false)
   }
 
+  const handleMenuKeyDown = (event) => {
+    if (event.key === "Escape" && isMenuOpen) {
+      closeMenu()
+      menuButton.current?.focus()
+    }
+  }
+
+  const renderLocaleSwitch = (mobile = false) => (
+    <div
+      className={styles.localeSwitch}
+      data-mobile={mobile || undefined}
+      data-desktop={(mobileList && !mobile) || undefined}
+      role="group"
+      aria-label={languageLabel}
+    >
+      {localeOptions.map((option) => {
+        return option.code === locale ? (
+          <span
+            key={option.code}
+            className={styles.localeOption}
+            data-active="true"
+            aria-current="true"
+            lang={option.code}
+          >
+            {option.label}
+          </span>
+        ) : (
+          <Link
+            key={option.code}
+            className={styles.localeOption}
+            href={withLocale(pathname, option.code)}
+            onClick={closeMenu}
+            prefetch={false}
+            aria-label={option.switchTo}
+            lang={option.code}
+            hrefLang={option.code}
+          >
+            {option.label}
+          </Link>
+        )
+      })}
+    </div>
+  )
+
   return (
-    <header className={styles.header}>
-      <div className={styles.headerInner}>
+    <header className={styles.header} onKeyDown={mobileList ? handleMenuKeyDown : undefined}>
+      <div className={styles.headerInner} data-mobile-list={mobileList || undefined}>
         <BrandMark href={logoHref} label={logoLabel} onNavigate={closeMenu} />
 
+        {mobileList && renderLocaleSwitch(true)}
         <button
+          ref={menuButton}
           type="button"
           className={styles.menuButton}
-          aria-expanded={isMenuOpen}
+          aria-expanded={menuAvailable && isMenuOpen}
           aria-controls="site-navigation"
-          aria-label="Toggle navigation"
+          aria-label={locale === "zh" ? "切换导航菜单" : "Toggle navigation"}
           onClick={() => setIsMenuOpen((open) => !open)}
         >
           <span />
@@ -97,7 +155,8 @@ export function SiteHeader({ active = "/", track = "product", locale = "en" }) {
         <nav
           id="site-navigation"
           className={styles.nav}
-          data-open={isMenuOpen}
+          data-open={menuAvailable && isMenuOpen}
+          data-mobile-list={mobileList || undefined}
           aria-label="Primary"
         >
           {/* prefetch is off on the routes this header points at: Next.js
@@ -117,6 +176,7 @@ export function SiteHeader({ active = "/", track = "product", locale = "en" }) {
               prefetch={false}
             >
               {item.label}
+              {mobileList && <span className={styles.mobileArrow} aria-hidden="true">&#8594;</span>}
             </Link>
           ))}
           <Link
@@ -128,27 +188,7 @@ export function SiteHeader({ active = "/", track = "product", locale = "en" }) {
           >
             {copy.nav.resume} <span aria-hidden="true">&#8594;</span>
           </Link>
-          <div className={styles.localeSwitch} role="group" aria-label="Language">
-            {localeOptions.map((option) => {
-              const isCurrent = option.code === locale
-              return isCurrent ? (
-                <span key={option.code} className={styles.localeOption} data-active="true" aria-current="true">
-                  {option.label}
-                </span>
-              ) : (
-                <Link
-                  key={option.code}
-                  className={styles.localeOption}
-                  href={withLocale(pathname, option.code)}
-                  onClick={closeMenu}
-                  prefetch={false}
-                  aria-label={option.switchTo}
-                >
-                  {option.label}
-                </Link>
-              )
-            })}
-          </div>
+          {renderLocaleSwitch()}
         </nav>
       </div>
     </header>
