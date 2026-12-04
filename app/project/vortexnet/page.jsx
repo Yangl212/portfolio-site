@@ -144,6 +144,7 @@ const copy = {
       role: "UI/UX 设计实习生",
       timelineLabel: "周期",
       timeline: "2025 年 6 月–10 月",
+      timelineMobile: ["2025年", "6月-10月"],
       platformLabel: "平台",
       platform: "内部桌面工具",
       scopeLabel: "我负责的部分",
@@ -269,7 +270,19 @@ export default function VortexNetPage({ track = "product", locale = "en" }) {
               {t.hero.lead && <p className={`${styles.heroLead} ${styles.reveal}`} style={{ animationDelay: "120ms" }}>{t.hero.lead}</p>}
               <dl className={`${styles.meta} ${styles.reveal}`} style={{ animationDelay: "180ms" }}>
                 <div><dt>{t.hero.roleLabel}</dt><dd>{t.hero.role}</dd></div>
-                <div><dt>{t.hero.timelineLabel}</dt><dd>{t.hero.timeline}</dd></div>
+                <div>
+                  <dt>{t.hero.timelineLabel}</dt>
+                  <dd>
+                    {t.hero.timelineMobile ? (
+                      <>
+                        <span className={styles.timelineDesktop}>{t.hero.timeline}</span>
+                        <span className={styles.timelineMobile}>
+                          {t.hero.timelineMobile[0]}<br />{t.hero.timelineMobile[1]}
+                        </span>
+                      </>
+                    ) : t.hero.timeline}
+                  </dd>
+                </div>
                 <div><dt>{t.hero.platformLabel}</dt><dd>{t.hero.platform}</dd></div>
               </dl>
               <dl className={`${styles.heroFacts} ${styles.reveal}`} style={{ animationDelay: "220ms" }}>
