@@ -181,7 +181,7 @@
 /* ---------- a section: a label, and everything under it ---------- */
 .section {
   --company-logo-size: 36px;
-  --company-logo-column: calc(var(--company-logo-size) + 12px);
+  --company-logo-column: calc(var(--company-logo-size) + 20px);
   display: grid;
   grid-template-columns: minmax(88px, 104px) minmax(0, 1fr);
   align-items: start;
@@ -519,7 +519,7 @@
   .entryMeta {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
   }
 
   .icon {
