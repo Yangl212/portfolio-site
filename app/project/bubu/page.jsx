@@ -134,7 +134,6 @@ const copy = {
       platform: "iOS",
       statusLabel: "Status",
       status: "First round of user testing complete on TestFlight",
-      action: "See the design features",
       testAction: "See the first user test",
       heroAlt: "Mockup of BUBU Daily’s App Store listing on an iPhone, showing the app icon and the first two promotional screenshots"
     },
@@ -350,7 +349,6 @@ const copy = {
       platform: "iOS",
       statusLabel: "状态",
       status: "已在 TestFlight 完成第一轮用户测试",
-      action: "查看设计功能",
       testAction: "查看第一轮测试",
       heroAlt: "iPhone 上的 BUBU Daily App Store 页面预览，展示了 App 图标和前两张宣传图"
     },
@@ -659,10 +657,7 @@ export default function BubuPage({ track = "product", locale = "en" }) {
 
               <div className={`${styles.actions} ${styles.reveal}`} style={{ animationDelay: "200ms" }}>
                 {applicationButton}
-                <div className={styles.heroLinks}>
-                  <ScrollLink className={styles.textAction} href="#how">{t.hero.action} <span aria-hidden="true">&darr;</span></ScrollLink>
-                  <ScrollLink className={styles.textAction} href="#shipping">{t.hero.testAction} <span aria-hidden="true">&darr;</span></ScrollLink>
-                </div>
+                <ScrollLink className={styles.textAction} href="#shipping">{t.hero.testAction} <span aria-hidden="true">&darr;</span></ScrollLink>
               </div>
 
               <dl className={`${styles.heroFacts} ${styles.reveal}`} style={{ animationDelay: "240ms" }}>
