@@ -168,7 +168,7 @@ const stacks = {
   bubu: {
     copy: {
       en: { when: "2026", role: "Product Design", summary: "An iOS app for an eight-week weight-loss challenge. Meals become daily receipts, and seven days of records become a weekly journal shared with a buddy.", facets: ["iOS app", "B2C", "Health · Social"] },
-      zh: { when: "2026 年", role: "产品设计", summary: ["一款找“减肥搭子”的手账iOS App", "拍照记录，互相打卡，互相进步"], facets: ["iOS App", "B2C", "健康 · 社交"] }
+      zh: { when: "2026 年", role: "产品设计", summary: "一款找“减肥搭子”的手账iOS App，拍照记录，互相打卡，互相进步", facets: ["iOS App", "B2C", "健康 · 社交"] }
     },
     tint: "pink",
     layers: [

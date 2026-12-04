@@ -15,11 +15,11 @@ import styles from "./resume.module.css"
    for a job that predates the portfolio's own assets. It rotates a few
    degrees in step with the entry opening, a small echo of the same
    motion rather than a separate effect. */
-function Icon({ src, alt, initial, open }) {
+function Icon({ src, initial, open }) {
   if (src) {
     return (
       <span className={`${styles.icon} ${styles.iconImage}`} data-open={open}>
-        <img src={src} alt={alt || ""} loading="lazy" decoding="async" />
+        <img src={src} alt="" loading="lazy" decoding="async" />
       </span>
     )
   }
@@ -29,12 +29,12 @@ function Icon({ src, alt, initial, open }) {
 /* A button standing in for <summary>, driving a grid-rows collapse (see
    resume.module.css) instead of native <details> - the native element's
    open/close is instant with no animatable middle state. */
-function ExperienceEntry({ entry, index }) {
+function ExperienceEntry({ entry }) {
   const [open, setOpen] = useState(false)
   const bodyId = `experience-${entry.company}-${entry.title}`.replace(/[^a-z0-9]+/gi, "-")
 
   return (
-    <div className={styles.experienceEntry} style={{ "--i": index }}>
+    <div className={styles.experienceEntry}>
       <button
         type="button"
         className={styles.summary}
@@ -42,10 +42,12 @@ function ExperienceEntry({ entry, index }) {
         aria-controls={bodyId}
         onClick={() => setOpen((value) => !value)}
       >
-        <Icon src={entry.icon} alt={entry.company} initial={entry.company[0]} open={open} />
         <span className={styles.summaryBody}>
-          <p className={styles.entryTitle}>{entry.title} @ <strong>{entry.company}</strong></p>
-          <p className={styles.entryMeta}>{entry.dates} · {entry.place}</p>
+          <span className={styles.entryTitle}>{entry.title} @ <strong>{entry.company}</strong></span>
+          <span className={styles.entryMeta}>
+            <Icon src={entry.icon} initial={entry.company[0]} open={open} />
+            <span>{entry.dates} · {entry.place}</span>
+          </span>
         </span>
         <span className={styles.plus} data-open={open} aria-hidden="true">+</span>
       </button>
@@ -113,7 +115,7 @@ export function ResumeSheet({ track = "product", locale = "en", role, photo, edu
             </div>
           </div>
 
-          <section className={`${styles.section} ${styles.educationSection}`}>
+          <section className={styles.section}>
             <h2 className={styles.label}>{copy.resume.education}</h2>
             <div className={styles.entries}>
               {education.map((entry) => (
@@ -130,8 +132,8 @@ export function ResumeSheet({ track = "product", locale = "en", role, photo, edu
           <section className={styles.section}>
             <h2 className={styles.label}>{copy.resume.experience}</h2>
             <div className={styles.entries}>
-              {experience.map((entry, index) => (
-                <ExperienceEntry entry={entry} index={index} key={`${entry.company}-${entry.title}`} />
+              {experience.map((entry) => (
+                <ExperienceEntry entry={entry} key={`${entry.company}-${entry.title}`} />
               ))}
             </div>
           </section>
@@ -139,8 +141,8 @@ export function ResumeSheet({ track = "product", locale = "en", role, photo, edu
           <section className={styles.section}>
             <h2 className={styles.label}>{copy.resume.skills}</h2>
             <div>
-              {skillGroups.map((group, index) => (
-                <div className={styles.skillGroup} key={group.label} style={{ "--i": index }}>
+              {skillGroups.map((group) => (
+                <div className={styles.skillGroup} key={group.label}>
                   <p className={styles.skillLabel}>{group.label}</p>
                   {group.mode === "text" ? (
                     <p className={styles.skillWords}>

@@ -522,7 +522,7 @@ export function RisoHero({ track = "product", locale = "en" }) {
         <div className={`${styles.opActions} ${styles.rise}`} style={{ animationDelay: "320ms" }}>
           <a className={styles.primary} href="#work" data-magnet="" onClick={scrollToWork}>{locale === "zh" ? "精选作品" : "Selected work"} <span aria-hidden="true">↓</span></a>
           <Link className={`${styles.secondary} ${styles.lab}`} href={`${base}/lab`} data-magnet="" prefetch={false}>{dict.nav.lab} <span aria-hidden="true">→</span></Link>
-          <Link className={styles.secondary} href={`${base}/resume`} data-magnet="" prefetch={false}>{dict.nav.resume} <span aria-hidden="true">→</span></Link>
+          <Link className={styles.secondary} href={`${base}/resume`} data-magnet="" prefetch={false}>{dict.nav.resume}</Link>
         </div>
 
         {/* The sheet's furniture, each at its own depth. */}
