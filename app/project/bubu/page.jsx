@@ -622,6 +622,11 @@ export default function BubuPage({ track = "product", locale = "en" }) {
   const { firstRound } = t
   const { application } = firstRound
   const applicationHref = `mailto:${SITE_CONTACT_EMAIL}?subject=${encodeURIComponent(application.subject)}&body=${encodeURIComponent(application.message)}`
+  const applicationButton = (
+    <a className={styles.action} href={applicationHref}>
+      {application.action} <span aria-hidden="true">&rarr;</span>
+    </a>
+  )
 
   return (
     <main className={styles.page}>
@@ -652,17 +657,20 @@ export default function BubuPage({ track = "product", locale = "en" }) {
                 </div>
               </div>
 
-              <dl className={`${styles.heroFacts} ${styles.reveal}`} style={{ animationDelay: "200ms" }}>
+              <div className={`${styles.actions} ${styles.reveal}`} style={{ animationDelay: "200ms" }}>
+                {applicationButton}
+                <div className={styles.heroLinks}>
+                  <ScrollLink className={styles.textAction} href="#how">{t.hero.action} <span aria-hidden="true">&darr;</span></ScrollLink>
+                  <ScrollLink className={styles.textAction} href="#shipping">{t.hero.testAction} <span aria-hidden="true">&darr;</span></ScrollLink>
+                </div>
+              </div>
+
+              <dl className={`${styles.heroFacts} ${styles.reveal}`} style={{ animationDelay: "240ms" }}>
                 <div><dt>{t.hero.roleLabel}</dt><dd>{t.hero.role}</dd></div>
                 <div><dt>{t.hero.scopeLabel}</dt><dd>{t.hero.scope}</dd></div>
                 <div><dt>{t.hero.platformLabel}</dt><dd>{t.hero.platform}</dd></div>
                 <div><dt>{t.hero.statusLabel}</dt><dd>{t.hero.status}</dd></div>
               </dl>
-
-              <div className={`${styles.actions} ${styles.reveal}`} style={{ animationDelay: "240ms" }}>
-                <ScrollLink className={styles.action} href="#how">{t.hero.action} <span aria-hidden="true">&darr;</span></ScrollLink>
-                <ScrollLink className={styles.textAction} href="#shipping">{t.hero.testAction} <span aria-hidden="true">&darr;</span></ScrollLink>
-              </div>
             </div>
 
             <div className={`${styles.heroVisual} ${styles.reveal}`} style={{ animationDelay: "160ms" }}>
@@ -858,7 +866,7 @@ export default function BubuPage({ track = "product", locale = "en" }) {
             <div className={styles.testBlock}>
               <h3>{firstRound.setupHeading}</h3>
               <p>{firstRound.setup}</p>
-              <ul className={styles.testGroups}>
+              <ul className={`${styles.rules} ${styles.testGroups}`}>
                 {firstRound.groups.map(({ title, body }) => (
                   <li key={title}>
                     <strong>{title}</strong>
@@ -893,9 +901,7 @@ export default function BubuPage({ track = "product", locale = "en" }) {
                 <h3>{application.title}</h3>
                 <p>{application.note}</p>
               </div>
-              <a className={styles.action} href={applicationHref}>
-                {application.action} <span aria-hidden="true">&rarr;</span>
-              </a>
+              {applicationButton}
             </div>
           </section>
 

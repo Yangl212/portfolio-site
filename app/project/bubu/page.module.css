@@ -28,7 +28,7 @@
 .sectionHeader h2 { max-width: 29ch; font: var(--type-section-title); letter-spacing: -.035em; text-wrap: balance; }
 .page h3 { font: var(--type-subsection-title); letter-spacing: -.02em; }
 
-.hero { display: grid; grid-template-areas: "eyebrow" "title" "lead" "store" "visual" "facts" "actions"; align-items: start; gap: 26px; }
+.hero { display: grid; grid-template-areas: "eyebrow" "title" "lead" "store" "actions" "visual" "facts"; align-items: start; gap: 26px; }
 .heroCopy { display: contents; }
 .hero .eyebrow { grid-area: eyebrow; }
 .hero h1 { grid-area: title; }
@@ -55,6 +55,7 @@
 .heroFacts dt { padding-top: 4px; font-size: .75rem; line-height: 1.4; text-transform: uppercase; letter-spacing: .065em; font-weight: 500; color: var(--muted); }
 .heroFacts dd { font-size: .9375rem; line-height: 1.55; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+.heroLinks { display: flex; flex-wrap: wrap; column-gap: 20px; }
 .action { min-height: 44px; display: inline-flex; justify-content: center; align-items: center; gap: 16px; padding: 14px 20px; font-size: .875rem; font-weight: 500; color: var(--inverse); background: var(--text); }
 .action:hover { background: #3e3e3e; }
 .textAction { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-size: .875rem; font-weight: 500; }
@@ -425,10 +426,8 @@
 }
 
 /* ---------- 09 first round of user testing ---------- */
-.testBlock, .testInvite { width: min(100%, 900px); }
 .testBlock { display: grid; gap: 14px; }
 .testBlock > p { max-width: 64ch; }
-.testGroups { display: grid; gap: 16px; }
 .testGroups li { display: grid; align-content: start; gap: 4px; padding-top: 12px; border-top: 1px solid var(--divider); }
 .testGroups strong { font-weight: 650; }
 .testTable { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .9375rem; line-height: 1.5; }
@@ -455,7 +454,6 @@
   .rules { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
   .cast { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stickers { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-  .testGroups { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .promo { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); overflow: visible; padding-bottom: 0; }
   .promoItem { width: auto; }
 }
@@ -481,8 +479,6 @@
   .content { padding: 40px 32px 104px; gap: 80px; }
   .hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-areas: "copy visual"; gap: 64px; }
   .heroCopy { display: flex; flex-direction: column; gap: 26px; grid-area: copy; }
-  .heroFacts { order: 1; }
-  .hero .actions { order: 2; }
   .heroVisual { width: min(100%, 380px); justify-self: center; align-self: center; }
 }
 
