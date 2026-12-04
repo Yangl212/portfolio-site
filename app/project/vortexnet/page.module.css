@@ -172,7 +172,6 @@
   .content { padding: 24px 20px 64px; gap: 48px; }
   .heroFacts div { grid-template-columns: 1fr; gap: 6px; }
   .heroFacts { gap: 18px; }
-  .meta { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .sectionNav { gap: 0 22px; }
   .caseSection + .caseSection { padding-top: 36px; }
   .projectNav { grid-template-columns: 1fr 1fr; gap: 28px 16px; }

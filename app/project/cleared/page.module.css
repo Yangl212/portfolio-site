@@ -180,7 +180,6 @@
   .heroCopy { gap: 24px; }
   .heroFacts div { grid-template-columns: 1fr; gap: 6px; }
   .heroFacts { gap: 18px; }
-  .meta { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .heroVisual { width: 100%; }
   .sectionNav { gap: 0 22px; }
   .caseSection + .caseSection { padding-top: 36px; }
