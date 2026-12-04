@@ -34,6 +34,7 @@ const experience = [
     company: "Vortex Net",
     icon: "/resume/vortexnet-logo.png",
     title: "UI/UX Designer — Data Visualization",
+    mobileTitle: "UI/UX Designer · Data Viz",
     place: "Covina, CA",
     dates: "Jun. 2025 – Oct. 2025",
     photos: ["/resume/vortexnet-photo.jpg"],
