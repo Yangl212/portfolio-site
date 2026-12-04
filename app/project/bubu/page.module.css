@@ -436,8 +436,14 @@
 .testTable tbody th { font-weight: 500; }
 .testTable td { font-variant-numeric: tabular-nums; }
 .testTable thead { background: var(--app-paper); }
-.testInvite { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 24px; padding: clamp(16px, 3vw, 28px); background: var(--app-paper); }
-.testInvite > div { display: grid; gap: 8px; }
+.testInvite { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: clamp(16px, 3vw, 28px); background: var(--app-paper); scroll-margin-top: 80px; }
+.testInvite > div { display: grid; justify-items: start; gap: 8px; }
+.testInvite .action { margin-top: 6px; }
+.testInviteQr { display: block; width: clamp(128px, 14vw, 152px); height: auto; justify-self: center; image-rendering: pixelated; }
+
+@media (max-width: 520px) {
+  .testInvite { grid-template-columns: 1fr; }
+}
 
 /* Preserve each portfolio track's project navigation. */
 .projectNav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 24px; padding-top: 40px; border-top: 1px solid var(--divider); }

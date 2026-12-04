@@ -2,7 +2,7 @@ import { ProjectNav } from "../../../components/ProjectNav"
 import { ProjectQuickNav } from "../../../components/ProjectQuickNav"
 import { ScrollLink } from "../../../components/ScrollLink"
 import { Reveal } from "../../../components/Reveal"
-import { SITE_CONTACT_EMAIL, SiteFooter } from "../../../components/SiteFooter"
+import { SiteFooter } from "../../../components/SiteFooter"
 import { SiteHeader } from "../../../components/SiteHeader"
 import { trackHome } from "../../../lib/projects"
 import { projectShareCard } from "../../../lib/share"
@@ -109,6 +109,8 @@ const cast = ["jumprope", "duo", "solo", "finish", "cheer"].map((name) => ({
    a little crooked, and they drift out of step with one another. */
 const stickers = ["run", "bike", "swim", "yoga", "tiaosheng", "hiking", "basketball", "football", "wangqiu", "hiit", "huachuan", "juzhong", "panyan", "quanji"]
 const stickerTilt = [-5, 3, -2, 6, -4, 2, 5]
+
+const testFlightInvite = "https://testflight.apple.com/join/Z6uPN4AG"
 
 const pairedResults = [
   { group: "friends", bothFinished: 2, oneFinished: 2 },
@@ -323,12 +325,11 @@ const copy = {
         similar: "Random match · similar height and weight",
         different: "Random match · larger differences"
       },
-      application: {
+      invite: {
         title: "Want to try BUBU?",
-        note: "Apply by email. If your application is approved, I’ll send you a TestFlight invitation.",
-        action: "Apply to test BUBU",
-        subject: "BUBU TestFlight application",
-        message: "Hi Lele,\r\n\r\nI’d like to try BUBU on TestFlight. You can send the invitation to this email address."
+        note: "Scan with your iPhone camera or tap the button to join.",
+        action: "Join on TestFlight",
+        qrAlt: "QR code for the BUBU TestFlight invite"
       }
     }
   },
@@ -535,12 +536,11 @@ const copy = {
         similar: "随机配对 · 身高体重相近",
         different: "随机配对 · 身高体重差距较大"
       },
-      application: {
+      invite: {
         title: "想试试 BUBU？",
-        note: "发封邮件申请。通过后，我会用 TestFlight 发邀请给你。",
-        action: "申请 TestFlight 测试",
-        subject: "BUBU TestFlight 测试申请",
-        message: "你好，我想参加 BUBU 的 TestFlight 测试。\r\n\r\n请把邀请发到我的发件邮箱。"
+        note: "用 iPhone 相机扫码，或点按钮加入 TestFlight。",
+        action: "加入 TestFlight 测试",
+        qrAlt: "BUBU 的 TestFlight 测试邀请二维码"
       }
     }
   }
@@ -618,11 +618,10 @@ export default function BubuPage({ track = "product", locale = "en" }) {
   const t = copy[locale] || copy.en
   const [start, week, race, recipe] = t.how.beats
   const { firstRound } = t
-  const { application } = firstRound
-  const applicationHref = `mailto:${SITE_CONTACT_EMAIL}?subject=${encodeURIComponent(application.subject)}&body=${encodeURIComponent(application.message)}`
-  const applicationButton = (
-    <a className={styles.action} href={applicationHref}>
-      {application.action} <span aria-hidden="true">&rarr;</span>
+  const { invite } = firstRound
+  const joinButton = (
+    <a className={styles.action} href={testFlightInvite}>
+      {invite.action} <span aria-hidden="true">&rarr;</span>
     </a>
   )
 
@@ -656,7 +655,7 @@ export default function BubuPage({ track = "product", locale = "en" }) {
               </div>
 
               <div className={`${styles.actions} ${styles.reveal}`} style={{ animationDelay: "200ms" }}>
-                {applicationButton}
+                {joinButton}
                 <ScrollLink className={styles.textAction} href="#shipping">{t.hero.testAction} <span aria-hidden="true">&darr;</span></ScrollLink>
               </div>
 
@@ -891,12 +890,13 @@ export default function BubuPage({ track = "product", locale = "en" }) {
                 </tbody>
               </table>
             </div>
-            <div className={styles.testInvite}>
+            <div id="testflight" className={styles.testInvite}>
               <div>
-                <h3>{application.title}</h3>
-                <p>{application.note}</p>
+                <h3>{invite.title}</h3>
+                <p>{invite.note}</p>
+                {joinButton}
               </div>
-              {applicationButton}
+              <img className={styles.testInviteQr} src="/bubu/testflight-qr.png" alt={invite.qrAlt} width="152" height="152" loading="lazy" />
             </div>
           </section>
 
